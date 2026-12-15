@@ -6,7 +6,7 @@
 // Segunda ventana: ítems sin f_requerida; «Entra al LA en» es editable (extra.entra_en, semana libre).
 import { api, mensajeError } from '../data/api.js';
 import { store, on, esGestor, lideres, nombre, proyecto, param, opciones, opcionesLideres, enProyectoSel, haySeleccion, nombreSeleccion, semanasLookAhead } from '../core/store.js';
-import { lunes, sumarSemanas, etiquetaSemana, esc, html, num, DIAS, sumarDias } from '../core/util.js';
+import { lunes, sumarSemanas, etiquetaSemana, numeroSemana, esc, html, num, DIAS, sumarDias } from '../core/util.js';
 import { crearGrilla } from '../ui/grid.js';
 import { toast, ok, error, modal, badge, kpi } from '../ui/ui.js';
 import { bloqueoCrear, aplicarVistaGrupos, avisoSinGrupo, grupoElegido } from '../services/grupos-lps.js';
@@ -26,6 +26,11 @@ function semanasAmpliadas() {
   return Array.from({ length: 26 }, (_, i) => sumarSemanas(hoy, i));
 }
 
+/** «S-02 · 2027»: número de semana ISO y su año, siempre (pedido 178: 2026 tiene semana 53 y sin el año confundía). */
+function semanaCorta(s) {
+  const { semana, anio } = numeroSemana(s);
+  return `S-${String(semana).padStart(2, '0')} · ${anio}`;
+}
 /** Estado del ítem según las actividades que salieron de él. */
 function estadoItem(c) {
   const acts = estado.vinculos.get(c.id) || [];
@@ -61,7 +66,7 @@ export async function render(el) {
       <span class="pagina-sub">Trabajo pendiente del Grupo LPS, todavía sin semana. Se pasa al Look Ahead cuando corresponde.</span>
       <span data-proy></span><span class="flex"></span></div>
     <div class="aviso">Flujo del Last Planner: <b>Backlog</b> → <b>Look Ahead</b> (¿qué PUEDE hacerse?, se levantan restricciones) → <b>Plan semanal</b> (¿qué SE HARÁ?).
-      Registre aquí lo que hay que hacer con sus <b>HH estimadas</b> y la <b>F. requerida</b>; la columna «Entra al LA en» sugiere la semana para pasarlo.</div>
+      Registre aquí lo que hay que hacer con sus <b>HH estimadas</b> y la <b>F. requerida</b>; la columna «Pasar al LA en» sugiere la semana para pasarlo y «Sem. requerida» muestra la semana de la fecha.</div>
     <div class="kpis" data-kpis></div>
     <div class="barra" style="margin-bottom:10px">
       <button class="btn btn-sm btn-azul" data-a="pasar" title="Crear en el Look Ahead las actividades de los ítems elegidos">➡ Pasar al Look Ahead</button>
@@ -145,9 +150,13 @@ export async function render(el) {
     id: 'backlog', titulo: 'Backlog', ...cfgComun,
     columnas: [
       ...colsBase,
-      { field: '_entra', title: 'Entra al LA en', tipo: 'texto', ancho: 120, calc: true, filtro: false,
-        formato: (v, c) => { const s = semanaEntrada(c); return s ? esc(etiquetaSemana(s).split('·')[0].trim()) : ''; },
-        ayuda: 'Semana sugerida para pasarlo al Look Ahead (según la F. requerida)' },
+      // Pedido 178: la semana de la F. requerida a la vista (S-02 · 2027); la sugerencia para pasarlo al LA va aparte
+      { field: '_semreq', title: 'Sem. requerida', tipo: 'texto', ancho: 110, calc: true, filtro: false,
+        formato: (v, c) => (c.f_requerida ? esc(semanaCorta(lunes(c.f_requerida))) : ''),
+        ayuda: 'Semana en que cae la F. requerida (calendario ISO)' },
+      { field: '_entra', title: 'Pasar al LA en', tipo: 'texto', ancho: 120, calc: true, filtro: false,
+        formato: (v, c) => { const s = semanaEntrada(c); return s ? esc(semanaCorta(s)) : ''; },
+        ayuda: 'Semana sugerida para pasarlo al Look Ahead: tantas semanas antes de la F. requerida como dura el Look Ahead (si ya pasó, la semana actual)' },
       ...colsSufijo,
     ],
     alAplicarVista: () => aplicarVistaGrupos(grilla, { forzar: true }),
@@ -159,7 +168,7 @@ export async function render(el) {
     id: 'backlog-sf', titulo: 'Sin fecha requerida', ...cfgComun,
     columnas: [
       ...colsBase,
-      { field: '_entra', title: 'Entra al LA en', tipo: 'lista', ancho: 120,
+      { field: '_entra', title: 'Pasar al LA en', tipo: 'lista', ancho: 120,
         valor: deExtra('_entra', 'entra_en'),
         opciones: () => [{ value: null, label: '—' }, ...semanasAmpliadas().map(s => ({ value: s, label: etiquetaSemana(s).split('·')[0].trim() }))],
         ayuda: 'Semana planificada para pasarlo al Look Ahead (editable, no limitada al horizonte actual)' },
@@ -316,11 +325,11 @@ async function pasarAlLookAhead(idsElegidos) {
   const cuerpo = html(`<div>
     <div class="campo"><label>Semana del Look Ahead</label><select class="sel" data-sem>${semanas.map(s => `<option value="${s}">${esc(etiquetaSemana(s))}</option>`).join('')}</select></div>
     <p class="nota">Las HH estimadas se reparten en los días laborables de la semana. Puede ajustarlas después en el Look Ahead.</p>
-    <table class="simple" style="margin-top:8px"><tr><th></th><th>Prioridad</th><th>Responsable</th><th>Actividad</th><th>HH</th><th>Entra al LA en</th></tr>
+    <table class="simple" style="margin-top:8px"><tr><th></th><th>Prioridad</th><th>Responsable</th><th>Actividad</th><th>HH</th><th>Pasar al LA en</th></tr>
     ${candidatos.map(c => { const s = c.f_requerida ? semanaEntrada(c) : c.extra?.entra_en;
       return `<tr><td><input type="checkbox" value="${c.id}" ${marcados.has(c.id) ? 'checked' : ''}></td>
         <td>${esc(PRIORIDADES.find(p => p.value === c.extra?.prioridad)?.label || '')}</td><td>${esc(nombre(c.responsable_id))}</td>
-        <td>${esc(c.descripcion)}</td><td>${num(Number(c.extra?.hh_estimadas) || 0)}</td><td>${s ? esc(etiquetaSemana(s).split('·')[0].trim()) : ''}</td></tr>`; }).join('')}</table></div>`);
+        <td>${esc(c.descripcion)}</td><td>${num(Number(c.extra?.hh_estimadas) || 0)}</td><td>${s ? esc(semanaCorta(s)) : ''}</td></tr>`; }).join('')}</table></div>`);
   modal({ titulo: 'Pasar al Look Ahead', cuerpo, ancho: 900, botones: [{ texto: 'Cancelar' }, { texto: 'Crear en el Look Ahead', clase: 'btn-primario', accion: async () => {
     const ids = [...cuerpo.querySelectorAll('input:checked')].map(i => i.value);
     const semana = cuerpo.querySelector('[data-sem]').value;

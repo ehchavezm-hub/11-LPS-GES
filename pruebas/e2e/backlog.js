@@ -28,7 +28,7 @@ const { chromium } = require('playwright');
   // Columnas en el orden aprobado
   const titulos = (await p.evaluate(() => [...document.querySelectorAll('[data-grilla] .tabulator-col')].filter(c => c.offsetParent !== null)
     .map(c => c.querySelector('.tabulator-col-title')?.innerText.trim() || ''))).filter(Boolean);
-  const esperado = ['Prioridad', 'Resp. 1', 'Gerencia', 'Proyecto', 'CET', 'Servicio', 'Actividad', 'HH estimadas', 'F. requerida', 'Entra al LA en', 'Estado', '🚧', '💬', 'Comentario'];
+  const esperado = ['Prioridad', 'Resp. 1', 'Gerencia', 'Proyecto', 'CET', 'Servicio', 'Actividad', 'HH estimadas', 'F. requerida', 'Sem. requerida', 'Pasar al LA en', 'Estado', '🚧', '💬', 'Comentario'];
   console.log('  columnas:', titulos.join(' | '));
   chk(JSON.stringify(titulos) === JSON.stringify(esperado), 'columnas y orden aprobados (sin Resp. 2, Semana, L–V ni Estado LA)');
   // Registrar un ítem
