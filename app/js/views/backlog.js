@@ -65,6 +65,7 @@ export async function render(el) {
     <div class="kpis" data-kpis></div>
     <div class="barra" style="margin-bottom:10px">
       <button class="btn btn-sm btn-azul" data-a="pasar" title="Crear en el Look Ahead las actividades de los ítems elegidos">➡ Pasar al Look Ahead</button>
+      <button class="btn btn-sm" data-a="hecho" title="Lo ya hecho: se registra completado en el Plan semanal de esta semana y cuenta en el PAC (un solo paso)">✔ Hecho esta semana</button>
     </div>
     <div data-grilla></div>
     <div style="margin-top:16px;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--borde);padding-top:12px">
@@ -73,7 +74,7 @@ export async function render(el) {
     </div>
     <div data-grilla2></div></div>`);
   el.append(pag);
-  pag.addEventListener('click', e => { if (e.target.closest('[data-a="pasar"]')) pasarAlLookAhead(); });
+  pag.addEventListener('click', e => { if (e.target.closest('[data-a="pasar"]')) pasarAlLookAhead(); if (e.target.closest('[data-a="hecho"]')) registrarHecho(); });
 
   const la = new Map(columnasActividad({ modo: 'lookahead', semanasLA: [], conGrupo: true }).map(c => [c.field, c]));
   const yo = store.usuario.id;
@@ -122,6 +123,7 @@ export async function render(el) {
     },
     alGuardar: () => cargarSilencioso(),
     menuFila: c => [
+      { label: '✔ Hecho esta semana (cuenta en el PAC)…', action: () => c.id && registrarHecho([c.id]) },
       { label: '➡ Pasar al Look Ahead…', action: () => c.id && pasarAlLookAhead([c.id]) },
       { label: '🚧 Restricciones…', action: () => c.id && abrirRestricciones(c, { item: true, alCambiar: recargar }) },
       { label: '💬 Comentarios y enlaces…', action: () => c.id && abrirDetalle('cartera', c, { alCambiar: n => { estado.colab.set(c.id, n); grilla?.refrescar(); grilla2?.refrescar(); } }) },
@@ -252,6 +254,57 @@ function pintarCabecera() {
   ].join('');
 }
 
+// ---------- Actividad creada desde un ítem (Pasar al Look Ahead y «Hecho esta semana») ----------
+// hh: HH a repartir en los días laborables (por defecto, las estimadas del ítem). campos: valores que reemplazan a los
+// del Look Ahead (p. ej. comprometida y completada en el Plan).
+async function crearActividadDeItem(c, semana, { hh = Number(c.extra?.hh_estimadas) || 0, campos = {} } = {}) {
+  const dias = (param('dias_laborables') || [1, 2, 3, 4, 5]).map(Number).filter(d => d >= 1 && d <= 7).sort();
+  const porDia = dias.length ? Math.round((hh / dias.length) * 2) / 2 : 0;
+  const reparto = Object.fromEntries(DIAS.map(x => [`hh_${x}`, 0]));
+  let resto = hh;
+  dias.forEach((d, i) => { const v = i === dias.length - 1 ? Math.max(0, Math.round(resto * 2) / 2) : Math.min(porDia, resto); reparto[`hh_${DIAS[d - 1]}`] = v; resto -= v; });
+  const [act] = await api.insert('actividades', {
+    area_id: store.area.id, semana, responsable_id: c.responsable_id || store.usuario.id, proyecto_id: c.proyecto_id,
+    gerencia_id: c.gerencia_id, servicio_id: c.servicio_id, descripcion: c.descripcion, comprometida: false, tipo: 'programada',
+    estado: 'programado', estado_la: 'pendiente', origen: 'cartera', origen_id: c.id, cartera_id: c.id,
+    extra: c.extra?.proyecto_id ? { proyecto_id: c.extra.proyecto_id } : {}, ...reparto, ...campos,
+  });
+  if (c.estado === 'abierta') await api.update('cartera', c.id, { estado: 'en_proceso' }).catch(() => {});
+  // Las restricciones conocidas del ítem pasan a la actividad
+  const rs = estado.rests.filter(r => r.extra?.cartera_id === c.id && !r.actividad_id);
+  for (const r of rs) await api.update('restricciones', r.id, { actividad_id: act.id }).catch(() => {});
+  if (rs.length) await sincronizarEstadoLA(act.id).catch(() => {});
+  return act;
+}
+
+// ---------- Hecho esta semana (pedido 177) ----------
+// Un paso en vez de tres (Pasar al Look Ahead → Traer al Plan → Completado): crea la actividad en el Plan semanal de la
+// semana actual, comprometida y completada, con sus HH reales. Cuenta en el PAC, las HH y el Tablero; el ítem queda «Completada».
+async function registrarHecho(idsElegidos) {
+  const semana = lunes();
+  const candidatos = estado.items.filter(c => filtroConFecha(c) || filtroSinFecha(c)).filter(c => estadoItem(c) === 'backlog');
+  if (!candidatos.length) return toast('No hay ítems «En backlog» (los que ya pasaron al Look Ahead se completan en el Plan semanal).', 'info');
+  const marcados = new Set(idsElegidos || []);
+  const cuerpo = html(`<div>
+    <p>Se registrarán como <b>completados en el Plan semanal ${esc(etiquetaSemana(semana))}</b> y contarán en el PAC y en las HH de esta semana.</p>
+    <table class="simple" style="margin-top:8px"><tr><th></th><th>Responsable</th><th>Actividad</th><th>HH reales</th></tr>
+    ${candidatos.map(c => `<tr><td><input type="checkbox" value="${c.id}" ${marcados.has(c.id) ? 'checked' : ''}></td><td>${esc(nombre(c.responsable_id || store.usuario.id))}</td><td>${esc(c.descripcion)}</td>
+      <td><input type="number" min="0" step="0.5" style="width:80px" data-hh="${c.id}" value="${Number(c.extra?.hh_estimadas) || 0}"></td></tr>`).join('')}</table></div>`);
+  modal({ titulo: '✔ Hecho esta semana', cuerpo, ancho: 760, botones: [{ texto: 'Cancelar' }, { texto: 'Registrar como hecho', clase: 'btn-primario', accion: async () => {
+    const ids = [...cuerpo.querySelectorAll('input[type=checkbox]:checked')].map(i => i.value);
+    const sel = candidatos.filter(c => ids.includes(c.id));
+    if (!sel.length) { toast('Marque al menos un ítem.', 'warn'); return false; }
+    try {
+      for (const c of sel) {
+        const hh = Math.max(0, Number(cuerpo.querySelector(`[data-hh="${c.id}"]`).value) || 0);
+        await crearActividadDeItem(c, semana, { hh, campos: { comprometida: true, estado_la: 'trasladada', estado: 'completado', hh_real: hh } });
+      }
+      ok(`${sel.length} ítem(s) registrados como hechos en ${etiquetaSemana(semana)}.`);
+      await recargar();
+    } catch (e) { error(mensajeError(e)); return false; }
+  } }] });
+}
+
 // ---------- Pasar al Look Ahead ----------
 // Crea una actividad del Look Ahead por ítem, en el Grupo LPS del ítem, con su Proyecto, CET / Servicio y las HH
 // estimadas repartidas en los días laborables. El ítem queda «En Look Ahead» y sus restricciones pasan a la actividad.
@@ -273,26 +326,8 @@ async function pasarAlLookAhead(idsElegidos) {
     const semana = cuerpo.querySelector('[data-sem]').value;
     const sel = candidatos.filter(c => ids.includes(c.id));
     if (!sel.length) { toast('Marque al menos un ítem.', 'warn'); return false; }
-    const dias = (param('dias_laborables') || [1, 2, 3, 4, 5]).map(Number).filter(d => d >= 1 && d <= 7).sort();
     try {
-      for (const c of sel) {
-        const hh = Number(c.extra?.hh_estimadas) || 0;
-        const porDia = dias.length ? Math.round((hh / dias.length) * 2) / 2 : 0;
-        const reparto = Object.fromEntries(DIAS.map((x, i) => [`hh_${x}`, 0]));
-        let resto = hh;
-        dias.forEach((d, i) => { const v = i === dias.length - 1 ? Math.max(0, Math.round(resto * 2) / 2) : Math.min(porDia, resto); reparto[`hh_${DIAS[d - 1]}`] = v; resto -= v; });
-        const [act] = await api.insert('actividades', {
-          area_id: store.area.id, semana, responsable_id: c.responsable_id || store.usuario.id, proyecto_id: c.proyecto_id,
-          gerencia_id: c.gerencia_id, servicio_id: c.servicio_id, descripcion: c.descripcion, comprometida: false, tipo: 'programada',
-          estado: 'programado', estado_la: 'pendiente', origen: 'cartera', origen_id: c.id, cartera_id: c.id,
-          extra: c.extra?.proyecto_id ? { proyecto_id: c.extra.proyecto_id } : {}, ...reparto,
-        });
-        if (c.estado === 'abierta') await api.update('cartera', c.id, { estado: 'en_proceso' }).catch(() => {});
-        // Las restricciones conocidas del ítem pasan a la actividad
-        const rs = estado.rests.filter(r => r.extra?.cartera_id === c.id && !r.actividad_id);
-        for (const r of rs) await api.update('restricciones', r.id, { actividad_id: act.id }).catch(() => {});
-        if (rs.length) await sincronizarEstadoLA(act.id).catch(() => {});
-      }
+      for (const c of sel) await crearActividadDeItem(c, semana);
       ok(`${sel.length} actividad(es) creadas en el Look Ahead (${etiquetaSemana(semana)}).`);
       await recargar();
     } catch (e) { error(mensajeError(e)); return false; }
