@@ -22,7 +22,7 @@ const { chromium } = require('playwright');
   const antes = await conteo();
   await p.goto(B + '?demo#/backlog'); await p.waitForTimeout(2200);
   // Menú: «Backlog» justo debajo de «Look Ahead»
-  const menu = (await p.locator('nav a, .nav-modulos a').allInnerTexts()).map(t => t.trim().replace(/^\S+\s*/, ''));
+  const menu = (await p.locator('nav a, .nav-modulos a').allInnerTexts()).map(t => t.trim().replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, ''));
   const iLA = menu.findIndex(t => t.startsWith('Look Ahead'));
   chk(iLA >= 0 && menu[iLA + 1]?.startsWith('Backlog'), `menú: «Backlog» debajo de «Look Ahead» (${menu.slice(iLA, iLA + 2).join(' → ')})`);
   // Columnas en el orden aprobado
