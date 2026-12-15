@@ -368,6 +368,8 @@ async function parametros(el) {
     { name: 'meta_pac', label: 'Meta de PAC (%)', type: 'number', min: 0, max: 100, value: Math.round(p.meta_pac * 100) },
     { name: 'umbral_ambar', label: 'Semáforo ámbar desde (%)', type: 'number', min: 0, max: 100, value: Math.round(p.umbral_ambar * 100) },
     { name: 'semanas_lookahead', label: 'Semanas del Look Ahead', type: 'number', min: 1, max: 8, value: p.semanas_lookahead },
+    { name: 'anticipacion_la', label: 'Backlog: semanas de anticipación para pasar al Look Ahead', type: 'number', min: 0, max: 8, value: p.anticipacion_la ?? 1,
+      help: 'La columna «Pasar al LA en» del Backlog sugiere pasar el ítem esta cantidad de semanas antes de su F. requerida (0 = la misma semana)' },
     { name: 'la_semana', label: 'Semana que planifica el Look Ahead', type: 'select', value: configLookAhead().semana,
       options: [{ value: 'actual', label: 'La misma semana (p. ej. el lunes, para esa semana)' }, { value: 'siguiente', label: 'La semana siguiente (p. ej. el viernes, para la próxima)' }],
       help: 'Define la primera semana del Look Ahead y la semana que se compromete. Con «la misma semana», lo que se agrega al Plan hasta el último día de registro cuenta como programado' },
@@ -402,7 +404,7 @@ async function parametros(el) {
       const cierreDias = (d.cierre_dias || []).map(Number).sort((a, b) => a - b);
       if (!cierreDias.length) return error('Marque al menos un día de cierre semanal.');
       const valores = {
-        meta_pac: (d.meta_pac ?? 80) / 100, umbral_ambar: (d.umbral_ambar ?? 60) / 100, semanas_lookahead: d.semanas_lookahead ?? 3,
+        meta_pac: (d.meta_pac ?? 80) / 100, umbral_ambar: (d.umbral_ambar ?? 60) / 100, semanas_lookahead: d.semanas_lookahead ?? 3, anticipacion_la: d.anticipacion_la ?? 1,
         look_ahead: { dias: (d.la_dias || []).map(Number).sort((a, b) => a - b), semana: d.la_semana === 'actual' ? 'actual' : 'siguiente' },
         horas_dia: d.horas_dia ?? 8, dias_laborables: d.dias_laborables.map(Number).sort(), trabajo_fin_semana: !!d.trabajo_fin_semana, cierre: { dias: cierreDias, dia: cierreDias.at(-1), hora: d.cierre_hora || '17:00' },
         reunion: { dias: (d.reunion_dias || []).map(Number).sort((a, b) => a - b), hora: d.reunion_hora || '08:00' }, cierre_automatico: d.cierre_automatico, alerta_dias: d.alerta_dias ?? 3,

@@ -87,6 +87,8 @@ export const PARAMETROS_INICIALES = {
   meta_pac: 0.8,
   umbral_ambar: 0.6,
   semanas_lookahead: 3,
+  // Backlog (pedido 179): semanas antes de la F. requerida en que se sugiere pasar el ítem al Look Ahead
+  anticipacion_la: 1,
   // Look Ahead (pedidos 110 y 111): días en que se registra y qué semana planifica ('actual' = esa misma semana, 'siguiente' = la próxima)
   look_ahead: { dias: [5], semana: 'siguiente' },
   horas_dia: 8,

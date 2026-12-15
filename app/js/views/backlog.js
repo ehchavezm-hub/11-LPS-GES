@@ -40,8 +40,9 @@ function estadoItem(c) {
 /** Semana sugerida para pasar al Look Ahead: entra cuando la F. requerida cae dentro del horizonte del Look Ahead. */
 function semanaEntrada(c) {
   if (!c.f_requerida) return null;
-  const n = semanasLookAhead().length;
-  const s = sumarSemanas(lunes(c.f_requerida), -(n - 1));
+  // Pedido 179: anticipación propia del Backlog (parámetro «anticipacion_la», por defecto 1 semana), no el largo del Look Ahead
+  const anticipacion = Math.max(0, Number(param('anticipacion_la') ?? 1) || 0);
+  const s = sumarSemanas(lunes(c.f_requerida), -anticipacion);
   const primera = semanasLookAhead()[0];
   return s < primera ? primera : s;
 }
@@ -156,7 +157,7 @@ export async function render(el) {
         ayuda: 'Semana en que cae la F. requerida (calendario ISO)' },
       { field: '_entra', title: 'Pasar al LA en', tipo: 'texto', ancho: 120, calc: true, filtro: false,
         formato: (v, c) => { const s = semanaEntrada(c); return s ? esc(semanaCorta(s)) : ''; },
-        ayuda: 'Semana sugerida para pasarlo al Look Ahead: tantas semanas antes de la F. requerida como dura el Look Ahead (si ya pasó, la semana actual)' },
+        ayuda: 'Semana sugerida para pasarlo al Look Ahead: las semanas de anticipación de Parámetros (1 por defecto) antes de la F. requerida; si ya pasó, la primera semana del Look Ahead' },
       ...colsSufijo,
     ],
     alAplicarVista: () => aplicarVistaGrupos(grilla, { forzar: true }),
