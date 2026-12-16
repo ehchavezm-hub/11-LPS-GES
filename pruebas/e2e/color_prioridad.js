@@ -34,8 +34,8 @@ const { chromium } = require('playwright');
   const rojizo = c => { if (vacio(c.fondo)) return false; const [r, g, bl] = rgb(c.fondo); return r > g + 20 && r > bl + 20; };
   const verdoso = c => { if (vacio(c.fondo)) return false; const [r, g, bl] = rgb(c.fondo); return g > r + 10 && g > bl; };
   const negro = c => { const [r, g, bl] = rgb(c.texto); return r < 90 && g < 90 && bl < 90; };
-  await p.evaluate(() => localStorage.setItem('lpsgt-backlog-estados', JSON.stringify(['backlog', 'la', 'completada'])));   // pedido 182: ver todos los estados
   await p.goto(B + '?demo#/backlog'); await p.waitForTimeout(2500);
+  await p.locator('[data-grilla] .tabulator-col[tabulator-field="_estado"] select').selectOption(''); await p.waitForTimeout(500);   // pedido 182: ver todos los estados
   const ba = await celda('Item alta'), bb = await celda('Item baja');
   console.log('  backlog:', JSON.stringify({ ba, bb }));
   chk(rojizo(ba) && negro(ba), 'Backlog: prioridad Alta → celda Actividad rojiza, texto oscuro');

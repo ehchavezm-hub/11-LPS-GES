@@ -130,10 +130,6 @@ body.lateral-contraido .nav-proy-activo { display: none; }
 .selector-semana span { font-weight: 700; padding: 0 8px; min-width: 190px; text-align: center; font-size: 13px; }
 .chip-filtro { background: var(--azul-claro); color: var(--azul-ejec); border-radius: 14px; padding: 3px 10px; font-size: 12px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
 .chip-filtro button { border: none; background: none; cursor: pointer; color: inherit; }
-/* Backlog (pedido 182): filtro por estado */
-.filtro-estados { display: inline-flex; align-items: center; gap: 12px; margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--borde); flex-wrap: wrap; }
-.chip-estado { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-.chip-estado input { margin: 0; cursor: pointer; }
 select.sel, input.inp { padding: 6px 9px; border: 1px solid var(--borde); border-radius: 7px; background: var(--surface); }
 .tarjeta { background: var(--surface); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 16px; }
 .tarjeta h2 { margin-bottom: 10px; }
