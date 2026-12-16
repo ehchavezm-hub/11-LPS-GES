@@ -47,6 +47,13 @@ function semanaEntrada(c) {
   return s < primera ? primera : s;
 }
 
+// Pedido 182: qué estados se ven (por defecto solo «En backlog», que es el trabajo pendiente). Es un filtro de vista:
+// los ítems pasados o completados siguen en la base y se ven marcando su estado.
+const CLAVE_ESTADOS = 'lpsgt-backlog-estados';
+let estadosVer = new Set(['backlog']);
+try { const g = JSON.parse(localStorage.getItem(CLAVE_ESTADOS) || 'null'); if (Array.isArray(g)) estadosVer = new Set(g.filter(k => k in ESTADOS)); } catch { /* sin almacenamiento */ }
+const filtroEstado = c => !c.id || estadosVer.has(estadoItem(c));   // la fila nueva aún sin guardar se ve siempre
+
 /** Ítems CON fecha requerida (ventana principal). */
 function filtroConFecha(c) {
   if (['nueva', 'rechazada'].includes(c.estado)) return false;
@@ -72,6 +79,7 @@ export async function render(el) {
     <div class="barra" style="margin-bottom:10px">
       <button class="btn btn-sm btn-azul" data-a="pasar" title="Crear en el Look Ahead las actividades de los ítems elegidos">➡ Pasar al Look Ahead</button>
       <button class="btn btn-sm" data-a="hecho" title="Lo ya hecho: se registra completado en el Plan semanal de esta semana y cuenta en el PAC (un solo paso)">✔ Hecho esta semana</button>
+      <span class="filtro-estados" data-estados title="Qué ítems ver según su estado. Es solo un filtro de vista: nada se borra"></span>
     </div>
     <div data-grilla></div>
     <div style="margin-top:16px;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--borde);padding-top:12px">
@@ -81,6 +89,13 @@ export async function render(el) {
     <div data-grilla2></div></div>`);
   el.append(pag);
   pag.addEventListener('click', e => { if (e.target.closest('[data-a="pasar"]')) pasarAlLookAhead(); if (e.target.closest('[data-a="hecho"]')) registrarHecho(); });
+  pag.addEventListener('change', e => {
+    const k = e.target.closest?.('[data-est]')?.dataset.est;
+    if (!k) return;
+    if (e.target.checked) estadosVer.add(k); else estadosVer.delete(k);
+    try { localStorage.setItem(CLAVE_ESTADOS, JSON.stringify([...estadosVer])); } catch { /* sin almacenamiento */ }
+    pintar();
+  });
 
   const la = new Map(columnasActividad({ modo: 'lookahead', semanasLA: [], conGrupo: true }).map(c => [c.field, c]));
   const yo = store.usuario.id;
@@ -224,8 +239,8 @@ async function leer() {
 async function cargar() {
   await leer();
   await Promise.all([
-    grilla.inicializar(estado.items.filter(filtroConFecha)),
-    grilla2.inicializar(estado.items.filter(filtroSinFecha)),
+    grilla.inicializar(estado.items.filter(c => filtroConFecha(c) && filtroEstado(c))),
+    grilla2.inicializar(estado.items.filter(c => filtroSinFecha(c) && filtroEstado(c))),
   ]);
   aplicarVistaGrupos(grilla, { forzar: true });
   aplicarVistaGrupos(grilla2, { forzar: true });
@@ -235,8 +250,8 @@ async function cargarSilencioso() { try { await leer(); grilla.refrescar(); gril
 async function recargar() { await cargarSilencioso(); }
 async function pintar() {
   await Promise.all([
-    grilla.setDatos(estado.items.filter(filtroConFecha)),
-    grilla2.setDatos(estado.items.filter(filtroSinFecha)),
+    grilla.setDatos(estado.items.filter(c => filtroConFecha(c) && filtroEstado(c))),
+    grilla2.setDatos(estado.items.filter(c => filtroSinFecha(c) && filtroEstado(c))),
   ]);
   aplicarVistaGrupos(grilla);
   aplicarVistaGrupos(grilla2);
@@ -255,6 +270,10 @@ function pintarCabecera() {
   const personas = [...new Set(todosVisibles.map(c => c.responsable_id).filter(Boolean))];
   const capacidad = (personas.length ? personas : lideres().map(l => l.id)).reduce((s, id) => s + capacidadSemana(id, semana, estado.ubic), 0);
   const semanas = capacidad ? hh / capacidad : null;
+  // Filtro por estado (pedido 182): una casilla por estado, con cuántos ítems hay en cada uno
+  const cont = Object.fromEntries(Object.keys(ESTADOS).map(k => [k, todosVisibles.filter(c => estadoItem(c) === k).length]));
+  pag.querySelector('[data-estados]').innerHTML = '<span class="nota">Ver:</span>' + Object.entries(ESTADOS).map(([k, [t, col]]) =>
+    `<label class="chip-estado"><input type="checkbox" data-est="${k}"${estadosVer.has(k) ? ' checked' : ''}> <span class="badge" style="--c:${col}">${esc(t)}</span> <span class="nota">${cont[k]}</span></label>`).join('');
   const tarjeta = (t, v, sub) => kpi(t, v, { sub });
   pag.querySelector('[data-kpis]').innerHTML = [
     tarjeta('En backlog', pendientes.length, `${todosVisibles.filter(c => estadoItem(c) === 'la').length} en Look Ahead · ${todosVisibles.filter(c => estadoItem(c) === 'completada').length} completados`),
@@ -310,7 +329,7 @@ async function registrarHecho(idsElegidos) {
         await crearActividadDeItem(c, semana, { hh, campos: { comprometida: true, estado_la: 'trasladada', estado: 'completado', hh_real: hh } });
       }
       ok(`${sel.length} ítem(s) registrados como hechos en ${etiquetaSemana(semana)}.`);
-      await recargar();
+      await recargar(); await pintar();   // el ítem pasa de estado: se aplica el filtro de estados
     } catch (e) { error(mensajeError(e)); return false; }
   } }] });
 }
@@ -339,7 +358,7 @@ async function pasarAlLookAhead(idsElegidos) {
     try {
       for (const c of sel) await crearActividadDeItem(c, semana);
       ok(`${sel.length} actividad(es) creadas en el Look Ahead (${etiquetaSemana(semana)}).`);
-      await recargar();
+      await recargar(); await pintar();   // el ítem pasa de estado: se aplica el filtro de estados
     } catch (e) { error(mensajeError(e)); return false; }
   } }] });
 }

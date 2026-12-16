@@ -18,6 +18,7 @@ const { chromium } = require('playwright');
     await s.cargarCatalogo(); s.seleccionarProyecto(G.id);
     return { G: G.id, c: c.id, acts: (await api.list('actividades', {})).length };
   });
+  await p.evaluate(() => localStorage.setItem('lpsgt-backlog-estados', JSON.stringify(['backlog', 'la', 'completada'])));   // pedido 182: ver todos los estados
   await p.goto(B + '?demo#/backlog'); await p.waitForTimeout(2200);
   chk(await p.locator('[data-a="hecho"]').count() === 1, 'botón «✔ Hecho esta semana» en el Backlog');
   // Clic derecho en el ítem → «Hecho esta semana»
