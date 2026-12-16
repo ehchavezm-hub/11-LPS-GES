@@ -1,4 +1,5 @@
 // Definición de columnas de la grilla de actividades (Plan semanal y Look Ahead) + columnas personalizadas.
+import { PRIORIDADES, prioridadActividad } from './prioridades.js';
 import { store, opciones, valoresLista, opcionesLideres, opcionesProyectos, opcionesEstado, colorEstado, proyecto, servicioDeProyecto, proyectoDeServicio, servicioSirve, esContenedor, opcionesServicio, esGestor, textoEstado, param } from '../core/store.js';
 import { DIAS, DIAS_CORTOS, sumarDias, fmtCorto, esc, etiquetaSemana } from '../core/util.js';
 import { semanasPendiente } from './indicadores.js';
@@ -63,6 +64,10 @@ export function columnasActividad({ modo, semana, semanasLA = [], extras = {}, c
       opcionesEdicion: d => opcionesServicio({ proyectoId: d?.proyecto_id }).filter(o => o.value == null || store.valores.get(o.value)?.codigo) },   // r1: todos los CET (sin vínculo con el Proyecto)
     { field: 'servicio_id', title: 'Servicio', tipo: 'lista', ancho: 180, opciones: () => opciones('servicios'),
       opcionesEdicion: d => opcionesServicio({ proyectoId: d?.proyecto_id, etiqueta: v => v.valor }) },
+    // Pedido 181: prioridad propia de la actividad (extra.prioridad); si no tiene, hereda la del ítem del Backlog (cartera_id)
+    { field: '_prioridad', title: 'Prioridad', tipo: 'lista', ancho: 95, colorear: true, valor: d => prioridadActividad(d),
+      opciones: () => [{ value: null, label: '—' }, ...PRIORIDADES],
+      ayuda: 'Prioridad de la actividad; pinta la celda «Actividad». Las que salen del Backlog heredan la del ítem' },
     { field: 'descripcion', title: 'Actividad', tipo: 'textoLargo', ancho: 300, minAncho: 160, fondo: extras.fondoActividad },   // varias líneas: la fila crece
     ...dias,
     { field: 'hh_total', title: 'HH', tipo: 'numero', ancho: 64, calc: true, total: true, filtro: false },
@@ -176,6 +181,7 @@ export function derivarActividad(fila, cambios, { antes = {} } = {}) {
     if (cambios.estado_la === 'trasladada') { d.comprometida = true; d.tipo = fila.tipo || 'programada'; }
     else if (['pendiente', 'con_restriccion', 'lista'].includes(cambios.estado_la) && fila.comprometida) d.comprometida = false;
   }
+  if ('_prioridad' in cambios && 'extra' in fila) d.extra = { ...(d.extra || fila.extra || {}), prioridad: cambios._prioridad || null };
   if ('estado' in cambios && cambios.estado !== 'no_completado' && fila.cnc_id) d.cnc_id = null;
   if ('estado' in cambios && cambios.estado === 'completado' && fila.hh_real == null && fila.hh_total) d.hh_real = fila.hh_total;
   // Reparación de invariante: estado_la='trasladada' siempre debe tener comprometida=true.
