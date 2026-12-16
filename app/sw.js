@@ -14,6 +14,7 @@ const ARCHIVOS = [
   'js/ui/ui.js',
   'js/ui/iconos.js',
   'js/services/pdf-vista.js',
+  'js/services/prioridades.js',
   'js/services/columnas.js',
   'js/services/grupos-lps.js',
   'js/services/excel-listas.js',

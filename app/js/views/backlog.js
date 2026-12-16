@@ -16,7 +16,7 @@ import { abrirDetalle, abrirRestricciones, sincronizarEstadoLA } from './detalle
 
 let grilla, grilla2, desuscribir = [], estado;
 
-const PRIORIDADES = [{ value: 'alta', label: 'Alta', color: '#E15759' }, { value: 'media', label: 'Media', color: '#F28E2B' }, { value: 'baja', label: 'Baja', color: '#59A14F' }];
+import { PRIORIDADES, colorPrioridad } from '../services/prioridades.js';
 const ESTADOS = { backlog: ['En backlog', '#76B7B2'], la: ['En Look Ahead', '#4E79A7'], completada: ['Completada', '#59A14F'] };
 const deExtra = (campo, clave) => d => (d[campo] !== undefined ? d[campo] : d.extra?.[clave] ?? null);
 
@@ -95,7 +95,7 @@ export async function render(el) {
     la.get('_proyecto'),
     la.get('_cet'),
     la.get('servicio_id'),
-    { ...la.get('descripcion'), title: 'Actividad' },
+    { ...la.get('descripcion'), title: 'Actividad', fondo: d => colorPrioridad(deExtra('_prioridad', 'prioridad')(d)) },   // color de la prioridad (pedido 180)
     { field: '_hh', title: 'HH estimadas', tipo: 'numero', ancho: 90, total: true, valor: deExtra('_hh', 'hh_estimadas'),
       ayuda: 'Total de horas; al pasar al Look Ahead se reparten en los días laborables de la semana' },
     { field: 'f_requerida', title: 'F. requerida', tipo: 'fecha', ancho: 105 },

@@ -480,6 +480,17 @@ export function crearGrilla(contenedor, cfg) {
       return x > y ? 1 : x < y ? -1 : 0;
     };
     if (c.click) def.cellClick = (e, cell) => c.click(cell.getRow().getData(), e, cell);
+    // fondo(fila) → color: tiñe solo el fondo de la celda; el texto no cambia (pedido 180)
+    if (c.fondo) {
+      const base = def.formatter;
+      def.formatter = (cell, params, listo) => {
+        const color = c.fondo(cell.getRow().getData());
+        cell.getElement().style.background = color ? `color-mix(in srgb, ${color} 22%, white)` : '';
+        if (typeof base === 'function') return base(cell, params, listo);
+        if (base === 'textarea') cell.getElement().style.whiteSpace = 'pre-wrap';
+        return esc(cell.getValue() ?? '');
+      };
+    }
     return def;
   }
 

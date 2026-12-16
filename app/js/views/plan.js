@@ -7,6 +7,7 @@ import { actualizarQuery } from '../core/router.js';
 import { crearGrilla } from '../ui/grid.js';
 import { kpi, toast, ok, error, confirmar, modal, pedirDatos } from '../ui/ui.js';
 import { bloqueoCrear, aplicarVistaGrupos, avisoSinGrupo } from '../services/grupos-lps.js';
+import { cargarPrioridades, colorActividad } from '../services/prioridades.js';
 import { columnasActividad, derivarActividad, CAMPOS_CALC_ACT } from '../services/columnas.js';
 import { resumenPAC, colorPAC, capacidadSemana, colorCarga, restriccionesActivas } from '../services/indicadores.js';
 import { abrirDetalle, abrirRestricciones, confirmarRestricciones } from './detalle.js';
@@ -67,6 +68,7 @@ export async function render(el, { query }) {
       modo: 'plan', semana: estado.semana, extras: {
         restricciones: { get: id => restriccionesActivas(id, estado.rests).length },
         colaboracion: estado.colab,
+        fondoActividad: colorActividad,   // color de la prioridad del ítem del Backlog (pedido 180)
         abrirRestricciones: a => abrirRestricciones(a, { alCambiar: recargarRestricciones }),
         abrirDetalle: a => abrirDetalle('actividad', a, { alCambiar: n => { estado.colab.set(a.id, n); grilla.refrescar(); } }),
       },
@@ -158,6 +160,7 @@ async function cargarDatos() {
     api.list('cierres', { eq: { area_id: area, semana: estado.semana } }),
     api.list('ubicaciones_dia', { eq: { area_id: area }, gte: { fecha: estado.semana }, lte: { fecha: sumarDias(estado.semana, 6) } }),
     conteoColaboracion(),
+    cargarPrioridades(),
   ]);
   Object.assign(estado, { acts, rests, cierres, ubic });
   estado.colab.clear();
