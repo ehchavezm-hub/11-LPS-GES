@@ -102,11 +102,11 @@ export async function render(el) {
   ];
   const colsSufijo = [
     // Pedido 182: filtro de cabecera con las opciones del estado (al abrir la pantalla viene elegido «En backlog»)
-    { field: '_estado', title: 'Estado', tipo: 'lista', ancho: 120, calc: true,
+    { field: '_estado', title: 'Estado', tipo: 'lista', ancho: 135, calc: true, multiple: true,   // filtro de cabecera con casillas
       valor: c => (c.id ? estadoItem(c) : 'backlog'),
       opciones: () => [{ value: null, label: '—' }, ...Object.entries(ESTADOS).map(([value, [label]]) => ({ value, label }))],
       formato: (v, c) => (c.id ? badge(...ESTADOS[estadoItem(c)]) : ''),
-      ayuda: 'Se actualiza solo con las actividades creadas desde el ítem. Use el filtro de la cabecera para ver los ya pasados al Look Ahead o completados' },
+      ayuda: 'Se actualiza solo con las actividades creadas desde el ítem. Use el filtro de la cabecera (casillas) para ver los ya pasados al Look Ahead o completados' },
     { field: '_restr', title: '🚧', tipo: 'texto', ancho: 48, calc: true, filtro: false, ordenable: false, ayuda: 'Restricciones conocidas',
       formato: (v, c) => { const n = estado.rests.filter(r => r.extra?.cartera_id === c.id && !r.actividad_id && r.estado !== 'levantada').length;
         return c.id ? `<button class="mini-btn" title="Ver / agregar restricciones">${n ? `<b style="color:var(--rojo)">${n}</b>` : '＋'}</button>` : ''; },
@@ -236,10 +236,9 @@ async function cargar() {
   ]);
   // Por defecto solo el trabajo pendiente («En backlog»); la cabecera de Estado permite ver los demás
   for (const g of [grilla, grilla2]) {
-    g.tabla.setHeaderFilterValue('_estado', 'backlog');
-    // la lista de la cabecera es un <select> propio: se muestra también con «En backlog» elegido
-    const sel = g.tabla.getColumn('_estado')?.getElement().querySelector('select');
-    if (sel) sel.value = 'backlog';
+    g.tabla.setHeaderFilterValue('_estado', ['backlog']);
+    const el = g.tabla.getColumn('_estado')?.getElement().querySelector('.filtro-multi');
+    if (el) el.value = ['backlog'];   // el botón de la cabecera muestra «En backlog»
   }
   aplicarVistaGrupos(grilla, { forzar: true });
   aplicarVistaGrupos(grilla2, { forzar: true });

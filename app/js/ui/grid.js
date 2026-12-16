@@ -404,6 +404,49 @@ export function crearGrilla(contenedor, cfg) {
     };
   }
 
+  // Filtro de cabecera de selección múltiple (columna con «multiple: true»): botón con el resumen y una lista de casillas.
+  // Sin ninguna marcada = sin filtro (se ven todas). Su valor es la lista de claves marcadas.
+  let popupMulti = null;
+  const cerrarPopupMulti = () => { popupMulti?.remove(); popupMulti = null; document.removeEventListener('mousedown', cierraFuera, true); document.removeEventListener('keydown', cierraTecla, true); };
+  const cierraFuera = e => { if (popupMulti && !popupMulti.contains(e.target) && !e.target.closest('.filtro-multi')) cerrarPopupMulti(); };
+  const cierraTecla = e => { if (e.key === 'Escape') cerrarPopupMulti(); };
+  function filtroMultiLista(c) {
+    return (cell, onRendered, success) => {
+      const ops = (typeof c.opciones === 'function' ? c.opciones() : (c.opciones || [])).filter(o => o.value != null && o.value !== '');
+      let marcadas = [];
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'filtro-multi';
+      const resumen = () => {
+        const t = marcadas.length ? ops.filter(o => marcadas.includes(String(o.value))).map(o => o.label).join(', ') : '—';
+        btn.innerHTML = `<span class="fm-txt">${esc(t)}</span><span class="fm-flecha">▾</span>`; btn.title = marcadas.length ? t : 'Sin filtro: se ven todos';
+      };
+      // Tabulator (setHeaderFilterValue, limpiar filtros) asigna .value: se acepta una lista, una clave o vacío
+      Object.defineProperty(btn, 'value', {
+        get: () => (marcadas.length ? [...marcadas] : ''),
+        set: v => { marcadas = Array.isArray(v) ? v.map(String) : (v ? [String(v)] : []); resumen(); },
+      });
+      resumen();
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (popupMulti?.dataset.para === c.field && popupMulti.contains(document.activeElement)) return cerrarPopupMulti();
+        cerrarPopupMulti();
+        const pop = document.createElement('div');
+        pop.className = 'filtro-multi-pop'; pop.dataset.para = c.field;
+        pop.innerHTML = ops.map(o => `<label><input type="checkbox" value="${esc(String(o.value))}"${marcadas.includes(String(o.value)) ? ' checked' : ''}> <span>${esc(o.label ?? '')}</span></label>`).join('');
+        pop.addEventListener('change', () => {
+          marcadas = [...pop.querySelectorAll('input:checked')].map(i => i.value);
+          resumen(); success(marcadas.length ? [...marcadas] : '');
+        });
+        document.body.append(pop);
+        const r = btn.getBoundingClientRect();
+        pop.style.left = `${Math.max(4, Math.min(r.left, innerWidth - pop.offsetWidth - 8))}px`; pop.style.top = `${r.bottom + 2}px`;
+        popupMulti = pop; pop.querySelector('input')?.focus();
+        document.addEventListener('mousedown', cierraFuera, true); document.addEventListener('keydown', cierraTecla, true);
+      });
+      return btn;
+    };
+  }
+
   function colTabulator(c) {
     // c.valor(fila): columna cuyo valor se toma de otro campo (p. ej. CET = el servicio de la fila)
     const val = (v, fila) => (c.valor ? c.valor(fila) : v);
@@ -413,10 +456,10 @@ export function crearGrilla(contenedor, cfg) {
       visible: c.visible !== false, headerSort: c.ordenable !== false, hozAlign: c.align || (c.tipo === 'numero' ? 'right' : 'left'),
       headerTooltip: c.ayuda || c.title, resizable: true,
       editable: cell => editableCampo(cell.getRow().getData(), c),
-      headerFilter: c.filtro === false ? false : (usarCombo ? filtroSelectLista(c, val) : 'input'),
+      headerFilter: c.filtro === false ? false : (usarCombo ? (c.multiple ? filtroMultiLista(c) : filtroSelectLista(c, val)) : 'input'),
       headerFilterPlaceholder: '',
       headerFilterFunc: usarCombo
-        ? (term, valor, fila) => !term || String(val(valor, fila) ?? '') === String(term)
+        ? (term, valor, fila) => !term || (Array.isArray(term) ? !term.length || term.includes(String(val(valor, fila) ?? '')) : String(val(valor, fila) ?? '') === String(term))
         : (term, valor, fila) => {
         const t = normalizar(term);
         const texto = c.tipo === 'lista' ? etiquetaOpcion(c, val(valor, fila), fila) : c.tipo === 'fecha' ? fmtFecha(valor) : String((c.exportar ? c.exportar(valor, fila) : valor) ?? '');

@@ -37,8 +37,10 @@ const { chromium } = require('playwright');
   chk(r.total === ids.acts + 1, 'crea una sola actividad');
   chk(r.a && r.a.semana === r.a.lunes && r.a.comprometida === true && r.a.estado === 'completado' && r.a.estado_la === 'trasladada', 'en el Plan de esta semana, comprometida y completada');
   chk(r.a && Number(r.a.hh_real) === 5 && r.a.hh === 5 && r.a.proyecto_id === ids.G, 'con las HH indicadas y en su Grupo LPS');
-  for (const sel of await p.locator('.tabulator-col[tabulator-field="_estado"] select').all()) await sel.selectOption('');   // pedido 182: ver todos los estados (ambas grillas)
-  await p.waitForTimeout(500);
+  for (const btn of await p.locator('.tabulator-col[tabulator-field="_estado"] .filtro-multi').all()) {   // pedido 182: ver todos los estados (ambas grillas)
+    await btn.click(); await p.waitForTimeout(150); await p.locator('.filtro-multi-pop input[value="backlog"]').uncheck(); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+  }
+  await p.waitForTimeout(400);
   const estadoTxt = await p.locator('.tabulator-row', { hasText: 'Taller de lecciones aprendidas' }).first().innerText();
   chk(/Completada/.test(estadoTxt), 'en el Backlog el ítem queda «Completada»');
   // Cuenta en el Plan semanal
