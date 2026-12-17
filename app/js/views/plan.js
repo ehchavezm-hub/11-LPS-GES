@@ -36,8 +36,8 @@ export async function render(el, { query }) {
       <button class="btn btn-sm" data-a="resumen" title="Texto listo para Teams o correo">📝 Resumen</button>
       <button class="btn btn-sm" data-a="pdf">🖨 PDF</button>
     </div>
-    <div data-aviso></div>
-    <div class="kpis" data-kpis></div>
+    <div data-aviso class="avisos-fila"></div>
+    <div class="kpis compacto" data-kpis></div>
     <div class="barra" style="margin-bottom:10px" data-acciones></div>
     <div data-grilla></div>
   </div>`);

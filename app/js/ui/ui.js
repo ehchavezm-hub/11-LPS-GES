@@ -179,7 +179,8 @@ export function badge(texto, color = '#BAB0AC') {
 }
 
 export function kpi(titulo, valor, { sub = '', color = '', icono = '' } = {}) {
-  return `<div class="kpi"${color ? ` style="--kc:${color}"` : ''}><div class="kpi-tit">${icono} ${esc(titulo)}</div>
+  const detalle = String(sub).replace(/<[^>]*>/g, '');   // en la barra compacta el detalle se ve al pasar el mouse
+  return `<div class="kpi"${color ? ` style="--kc:${color}"` : ''}${detalle ? ` title="${esc(`${titulo}: ${detalle}`)}"` : ''}><div class="kpi-tit">${icono} ${esc(titulo)}</div>
     <div class="kpi-val">${valor}</div>${sub ? `<div class="kpi-sub">${sub}</div>` : ''}</div>`;
 }
 

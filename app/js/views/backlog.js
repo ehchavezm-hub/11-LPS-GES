@@ -66,9 +66,9 @@ export async function render(el) {
     <div class="pagina-cab"><h1>Backlog</h1>
       <span class="pagina-sub">Trabajo pendiente del Grupo LPS, todavía sin semana. Se pasa al Lookahead cuando corresponde.</span>
       <span data-proy></span><span class="flex"></span></div>
-    <div class="aviso">Flujo del Last Planner: <b>Backlog</b> → <b>Lookahead</b> (¿qué PUEDE hacerse?, se levantan restricciones) → <b>Plan semanal</b> (¿qué SE HARÁ?).
+    <div class="aviso compacto">Flujo del Last Planner: <b>Backlog</b> → <b>Lookahead</b> (¿qué PUEDE hacerse?, se levantan restricciones) → <b>Plan semanal</b> (¿qué SE HARÁ?).
       Registre aquí lo que hay que hacer con sus <b>HH estimadas</b> y la <b>F. requerida</b>; la columna «Pasar al LA en» sugiere la semana para pasarlo y «Sem. requerida» muestra la semana de la fecha.</div>
-    <div class="kpis" data-kpis></div>
+    <div class="kpis compacto" data-kpis></div>
     <div class="barra" style="margin-bottom:10px">
       <button class="btn btn-sm btn-azul" data-a="pasar" title="Crear en el Lookahead las actividades de los ítems elegidos">➡ Pasar al Lookahead</button>
       <button class="btn btn-sm" data-a="hecho" title="Lo ya hecho: se registra completado en el Plan semanal de esta semana y cuenta en el PAC (un solo paso)">✔ Hecho esta semana</button>

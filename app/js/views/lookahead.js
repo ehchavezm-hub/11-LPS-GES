@@ -30,7 +30,7 @@ export async function render(el, { query }) {
       <span class="flex"></span><button class="btn btn-sm" data-a="pdf">🖨 PDF</button></div>
     <div data-vista="carga" class="oculto"><div class="tarjeta"><h2>Carga vs capacidad (HH)</h2><div data-carga></div></div></div>
     <div data-vista="la">
-    <div class="aviso">El Lookahead responde <b>¿qué PUEDE hacerse?</b> Registre las actividades de las próximas semanas, identifique sus restricciones y márquelas como <b>Lista</b> cuando estén libres. El Lookahead se registra los <b>${esc(diaLookAhead())}</b> y se compromete la <b>${esc(etiquetaSemana(estado.semanas[0]))}</b>${configLookAhead().semana === 'actual' ? ' (la misma semana)' : ' (la semana siguiente)'}. Puede cambiarlo en Configuración → Parámetros.</div>
+    <div class="aviso compacto">El Lookahead responde <b>¿qué PUEDE hacerse?</b> Registre las actividades de las próximas semanas, identifique sus restricciones y márquelas como <b>Lista</b> cuando estén libres. El Lookahead se registra los <b>${esc(diaLookAhead())}</b> y se compromete la <b>${esc(etiquetaSemana(estado.semanas[0]))}</b>${configLookAhead().semana === 'actual' ? ' (la misma semana)' : ' (la semana siguiente)'}. Puede cambiarlo en Configuración → Parámetros.</div>
     <div class="barra" style="margin-bottom:10px">
       <button class="btn btn-sm btn-azul" data-a="comprometer" title="Pasar al Plan semanal las filas seleccionadas o las Listas de la ${esc(etiquetaSemana(estado.semanas[0]))}">✔ Comprometer ${esc(etiquetaSemana(estado.semanas[0]).split('·')[0].trim())}</button>
       <button class="btn btn-sm" data-a="plantilla" title="Generar actividades desde una plantilla de servicio (M-05)">🧩 Aplicar plantilla de servicio</button>
