@@ -43,7 +43,7 @@ const B = 'http://localhost:8099/';
   chk(tit.includes('S') && tit.includes('D'), 'Plan con vista guardada: S y D visibles al activar fin de semana');
   await editarDb(`db.parametros.find(p => p.clave === 'trabajo_fin_semana').valor = false;`);
 
-  // 3. CET / Servicio ↔ Proyecto en el Look Ahead
+  // 3. CET / Servicio ↔ Proyecto en el Lookahead
   const d2 = await db();
   const servs = d2.lista_valores.filter(v => v.lista_id === d2.listas.find(l => l.clave === 'servicios').id);
   const [pA, pB] = d2.proyectos.filter(x => x.estado === 'activo');
@@ -65,15 +65,15 @@ const B = 'http://localhost:8099/';
   const servTras = (await filaLA.locator('[tabulator-field="servicio_id"]').innerText()).trim();
   chk(servTras !== servs[1].valor, `cambiar a ${pB.codigo}: el servicio de ${pA.codigo} se reemplaza ("${servTras || 'vacío'}")`);
 
-  // 4. Look Ahead: contador de comentarios 💬
+  // 4. Lookahead: contador de comentarios 💬
   const d3 = await db();
   const actLA = d3.actividades.find(a => !a.comprometida && a.semana > d3._semana && a.semana <= new Date(Date.parse(d3._semana) + 7 * 86400000).toISOString().slice(0, 10));
   await editarDb(`db.comentarios.push({ id: crypto.randomUUID(), area_id: db.areas[0].id, entidad: 'actividad', entidad_id: '${actLA?.id}', texto: 'Hola', autor_id: db.profiles[0].id, created_at: new Date().toISOString() });`);
   await p.goto(B + '?demo&a=4#/lookahead'); await p.waitForTimeout(2200);
   const n = await p.evaluate(id => { const t = Tabulator.findTable('[data-grilla] .tabulator')[0] || Tabulator.findTable('[data-grilla]')[0]; const r = t.getRow(id); return r ? r.getCell('_colab').getElement().textContent.trim() : null; }, actLA?.id);
-  chk(n === '1', `Look Ahead 💬 muestra la cantidad de comentarios (${n})`);
+  chk(n === '1', `Lookahead 💬 muestra la cantidad de comentarios (${n})`);
 
-  // 5. Look Ahead: "Trasladada" se puede deshacer mientras no tenga estado final
+  // 5. Lookahead: "Trasladada" se puede deshacer mientras no tenga estado final
   const filaT = p.locator(`.tabulator-row:has([tabulator-field="estado_la"])`).filter({ hasText: actLA.descripcion.slice(0, 25) }).first();
   await filaT.locator('[tabulator-field="estado_la"]').dblclick(); await p.waitForTimeout(300);
   await p.locator('.tabulator-edit-list-item', { hasText: 'Trasladada' }).first().click(); await p.waitForTimeout(2200);

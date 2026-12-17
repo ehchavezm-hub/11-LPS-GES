@@ -1,5 +1,5 @@
-// Backlog del Grupo LPS: trabajo pendiente que todavía no tiene semana. Se pasa al Look Ahead cuando corresponde
-// (Backlog → Look Ahead → Plan semanal). Se guarda en la tabla «cartera» (origen interno), sin cambios en la base:
+// Backlog del Grupo LPS: trabajo pendiente que todavía no tiene semana. Se pasa al Lookahead cuando corresponde
+// (Backlog → Lookahead → Plan semanal). Se guarda en la tabla «cartera» (origen interno), sin cambios en la base:
 //   · proyecto_id = Grupo LPS (como las actividades); extra.proyecto_id = Proyecto; servicio_id = CET / Servicio;
 //   · extra.prioridad, extra.hh_estimadas y extra.comentario; f_requerida; solicitante (opcional).
 // El Estado se calcula con las actividades creadas desde el ítem (actividades.cartera_id).
@@ -17,7 +17,7 @@ import { abrirDetalle, abrirRestricciones, sincronizarEstadoLA } from './detalle
 let grilla, grilla2, desuscribir = [], estado;
 
 import { PRIORIDADES, colorPrioridad } from '../services/prioridades.js';
-const ESTADOS = { backlog: ['En backlog', '#76B7B2'], la: ['En Look Ahead', '#4E79A7'], completada: ['Completada', '#59A14F'] };
+const ESTADOS = { backlog: ['En backlog', '#76B7B2'], la: ['En Lookahead', '#4E79A7'], completada: ['Completada', '#59A14F'] };
 const deExtra = (campo, clave) => d => (d[campo] !== undefined ? d[campo] : d.extra?.[clave] ?? null);
 
 /** Semanas para 'Entra al LA en' editable: semana actual + 25 más (más allá del horizonte del LA). */
@@ -37,10 +37,10 @@ function estadoItem(c) {
   if (!acts.length) return 'backlog';
   return acts.every(a => a.estado === 'completado' || a.estado_la === 'cancelada' || a.estado === 'cancelado') ? 'completada' : 'la';
 }
-/** Semana sugerida para pasar al Look Ahead: entra cuando la F. requerida cae dentro del horizonte del Look Ahead. */
+/** Semana sugerida para pasar al Lookahead: entra cuando la F. requerida cae dentro del horizonte del Lookahead. */
 function semanaEntrada(c) {
   if (!c.f_requerida) return null;
-  // Pedido 179: anticipación propia del Backlog (parámetro «anticipacion_la», por defecto 1 semana), no el largo del Look Ahead
+  // Pedido 179: anticipación propia del Backlog (parámetro «anticipacion_la», por defecto 1 semana), no el largo del Lookahead
   const anticipacion = Math.max(0, Number(param('anticipacion_la') ?? 1) || 0);
   const s = sumarSemanas(lunes(c.f_requerida), -anticipacion);
   const primera = semanasLookAhead()[0];
@@ -64,19 +64,19 @@ export async function render(el) {
   estado = { items: [], vinculos: new Map(), rests: [], colab: new Map(), ubic: [] };
   const pag = html(`<div>
     <div class="pagina-cab"><h1>Backlog</h1>
-      <span class="pagina-sub">Trabajo pendiente del Grupo LPS, todavía sin semana. Se pasa al Look Ahead cuando corresponde.</span>
+      <span class="pagina-sub">Trabajo pendiente del Grupo LPS, todavía sin semana. Se pasa al Lookahead cuando corresponde.</span>
       <span data-proy></span><span class="flex"></span></div>
-    <div class="aviso">Flujo del Last Planner: <b>Backlog</b> → <b>Look Ahead</b> (¿qué PUEDE hacerse?, se levantan restricciones) → <b>Plan semanal</b> (¿qué SE HARÁ?).
+    <div class="aviso">Flujo del Last Planner: <b>Backlog</b> → <b>Lookahead</b> (¿qué PUEDE hacerse?, se levantan restricciones) → <b>Plan semanal</b> (¿qué SE HARÁ?).
       Registre aquí lo que hay que hacer con sus <b>HH estimadas</b> y la <b>F. requerida</b>; la columna «Pasar al LA en» sugiere la semana para pasarlo y «Sem. requerida» muestra la semana de la fecha.</div>
     <div class="kpis" data-kpis></div>
     <div class="barra" style="margin-bottom:10px">
-      <button class="btn btn-sm btn-azul" data-a="pasar" title="Crear en el Look Ahead las actividades de los ítems elegidos">➡ Pasar al Look Ahead</button>
+      <button class="btn btn-sm btn-azul" data-a="pasar" title="Crear en el Lookahead las actividades de los ítems elegidos">➡ Pasar al Lookahead</button>
       <button class="btn btn-sm" data-a="hecho" title="Lo ya hecho: se registra completado en el Plan semanal de esta semana y cuenta en el PAC (un solo paso)">✔ Hecho esta semana</button>
     </div>
     <div data-grilla></div>
     <div style="margin-top:16px;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--borde);padding-top:12px">
       <strong style="font-size:14px">Sin fecha requerida</strong>
-      <span class="pagina-sub">Ítems sin fecha estimada — indique la semana para el Look Ahead cuando corresponda.</span>
+      <span class="pagina-sub">Ítems sin fecha estimada — indique la semana para el Lookahead cuando corresponda.</span>
     </div>
     <div data-grilla2></div></div>`);
   el.append(pag);
@@ -97,7 +97,7 @@ export async function render(el) {
     la.get('servicio_id'),
     { ...la.get('descripcion'), title: 'Actividad', fondo: d => colorPrioridad(deExtra('_prioridad', 'prioridad')(d)) },   // color de la prioridad (pedido 180)
     { field: '_hh', title: 'HH estimadas', tipo: 'numero', ancho: 90, total: true, valor: deExtra('_hh', 'hh_estimadas'),
-      ayuda: 'Total de horas; al pasar al Look Ahead se reparten en los días laborables de la semana' },
+      ayuda: 'Total de horas; al pasar al Lookahead se reparten en los días laborables de la semana' },
     { field: 'f_requerida', title: 'F. requerida', tipo: 'fecha', ancho: 105 },
   ];
   const colsSufijo = [
@@ -106,7 +106,7 @@ export async function render(el) {
       valor: c => (c.id ? estadoItem(c) : 'backlog'),
       opciones: () => [{ value: null, label: '—' }, ...Object.entries(ESTADOS).map(([value, [label]]) => ({ value, label }))],
       formato: (v, c) => (c.id ? badge(...ESTADOS[estadoItem(c)]) : ''),
-      ayuda: 'Se actualiza solo con las actividades creadas desde el ítem. Use el filtro de la cabecera (casillas) para ver los ya pasados al Look Ahead o completados' },
+      ayuda: 'Se actualiza solo con las actividades creadas desde el ítem. Use el filtro de la cabecera (casillas) para ver los ya pasados al Lookahead o completados' },
     { field: '_restr', title: '🚧', tipo: 'texto', ancho: 48, calc: true, filtro: false, ordenable: false, ayuda: 'Restricciones conocidas',
       formato: (v, c) => { const n = estado.rests.filter(r => r.extra?.cartera_id === c.id && !r.actividad_id && r.estado !== 'levantada').length;
         return c.id ? `<button class="mini-btn" title="Ver / agregar restricciones">${n ? `<b style="color:var(--rojo)">${n}</b>` : '＋'}</button>` : ''; },
@@ -134,7 +134,7 @@ export async function render(el) {
     alGuardar: () => cargarSilencioso(),
     menuFila: c => [
       { label: '✔ Hecho esta semana (cuenta en el PAC)…', action: () => c.id && registrarHecho([c.id]) },
-      { label: '➡ Pasar al Look Ahead…', action: () => c.id && pasarAlLookAhead([c.id]) },
+      { label: '➡ Pasar al Lookahead…', action: () => c.id && pasarAlLookAhead([c.id]) },
       { label: '🚧 Restricciones…', action: () => c.id && abrirRestricciones(c, { item: true, alCambiar: recargar }) },
       { label: '💬 Comentarios y enlaces…', action: () => c.id && abrirDetalle('cartera', c, { alCambiar: n => { estado.colab.set(c.id, n); grilla?.refrescar(); grilla2?.refrescar(); } }) },
     ],
@@ -161,7 +161,7 @@ export async function render(el) {
         ayuda: 'Semana en que cae la F. requerida (calendario ISO)' },
       { field: '_entra', title: 'Pasar al LA en', tipo: 'texto', ancho: 120, calc: true, filtro: false,
         formato: (v, c) => { const s = semanaEntrada(c); return s ? esc(semanaCorta(s)) : ''; },
-        ayuda: 'Semana sugerida para pasarlo al Look Ahead: las semanas de anticipación de Parámetros (1 por defecto) antes de la F. requerida; si ya pasó, la primera semana del Look Ahead' },
+        ayuda: 'Semana sugerida para pasarlo al Lookahead: las semanas de anticipación de Parámetros (1 por defecto) antes de la F. requerida; si ya pasó, la primera semana del Lookahead' },
       ...colsSufijo,
     ],
     alAplicarVista: () => aplicarVistaGrupos(grilla, { forzar: true }),
@@ -176,7 +176,7 @@ export async function render(el) {
       { field: '_entra', title: 'Pasar al LA en', tipo: 'lista', ancho: 120,
         valor: deExtra('_entra', 'entra_en'),
         opciones: () => [{ value: null, label: '—' }, ...semanasAmpliadas().map(s => ({ value: s, label: etiquetaSemana(s).split('·')[0].trim() }))],
-        ayuda: 'Semana planificada para pasarlo al Look Ahead (editable, no limitada al horizonte actual)' },
+        ayuda: 'Semana planificada para pasarlo al Lookahead (editable, no limitada al horizonte actual)' },
       ...colsSufijo,
     ],
     alAplicarVista: () => aplicarVistaGrupos(grilla2, { forzar: true }),
@@ -225,7 +225,7 @@ async function leer() {
   } catch { colab = new Map(); }
   Object.assign(estado, { items, rests, ubic, vinculos, colab });
 }
-/** Vuelve a aplicar el filtro de Estado (un ítem cambió de estado: pasó al Look Ahead o se completó). */
+/** Vuelve a aplicar el filtro de Estado (un ítem cambió de estado: pasó al Lookahead o se completó). */
 function reaplicarFiltroEstado() { for (const g of [grilla, grilla2]) g?.tabla.refreshFilter?.(); }
 
 async function cargar() {
@@ -270,16 +270,16 @@ function pintarCabecera() {
   const semanas = capacidad ? hh / capacidad : null;
   const tarjeta = (t, v, sub) => kpi(t, v, { sub });
   pag.querySelector('[data-kpis]').innerHTML = [
-    tarjeta('En backlog', pendientes.length, `${todosVisibles.filter(c => estadoItem(c) === 'la').length} en Look Ahead · ${todosVisibles.filter(c => estadoItem(c) === 'completada').length} completados`),
+    tarjeta('En backlog', pendientes.length, `${todosVisibles.filter(c => estadoItem(c) === 'la').length} en Lookahead · ${todosVisibles.filter(c => estadoItem(c) === 'completada').length} completados`),
     tarjeta('HH en backlog', num(hh), 'suma de HH estimadas pendientes'),
     tarjeta('Capacidad semanal', num(capacidad), `HH de ${personas.length || lideres().length} persona(s)`),
     tarjeta('Trabajo en cola', semanas == null ? '—' : `${num(semanas, 1)} sem.`, 'HH en backlog ÷ capacidad semanal'),
   ].join('');
 }
 
-// ---------- Actividad creada desde un ítem (Pasar al Look Ahead y «Hecho esta semana») ----------
+// ---------- Actividad creada desde un ítem (Pasar al Lookahead y «Hecho esta semana») ----------
 // hh: HH a repartir en los días laborables (por defecto, las estimadas del ítem). campos: valores que reemplazan a los
-// del Look Ahead (p. ej. comprometida y completada en el Plan).
+// del Lookahead (p. ej. comprometida y completada en el Plan).
 async function crearActividadDeItem(c, semana, { hh = Number(c.extra?.hh_estimadas) || 0, campos = {} } = {}) {
   const dias = (param('dias_laborables') || [1, 2, 3, 4, 5]).map(Number).filter(d => d >= 1 && d <= 7).sort();
   const porDia = dias.length ? Math.round((hh / dias.length) * 2) / 2 : 0;
@@ -301,12 +301,12 @@ async function crearActividadDeItem(c, semana, { hh = Number(c.extra?.hh_estimad
 }
 
 // ---------- Hecho esta semana (pedido 177) ----------
-// Un paso en vez de tres (Pasar al Look Ahead → Traer al Plan → Completado): crea la actividad en el Plan semanal de la
+// Un paso en vez de tres (Pasar al Lookahead → Traer al Plan → Completado): crea la actividad en el Plan semanal de la
 // semana actual, comprometida y completada, con sus HH reales. Cuenta en el PAC, las HH y el Tablero; el ítem queda «Completada».
 async function registrarHecho(idsElegidos) {
   const semana = lunes();
   const candidatos = estado.items.filter(c => filtroConFecha(c) || filtroSinFecha(c)).filter(c => estadoItem(c) === 'backlog');
-  if (!candidatos.length) return toast('No hay ítems «En backlog» (los que ya pasaron al Look Ahead se completan en el Plan semanal).', 'info');
+  if (!candidatos.length) return toast('No hay ítems «En backlog» (los que ya pasaron al Lookahead se completan en el Plan semanal).', 'info');
   const marcados = new Set(idsElegidos || []);
   const cuerpo = html(`<div>
     <p>Se registrarán como <b>completados en el Plan semanal ${esc(etiquetaSemana(semana))}</b> y contarán en el PAC y en las HH de esta semana.</p>
@@ -328,30 +328,30 @@ async function registrarHecho(idsElegidos) {
   } }] });
 }
 
-// ---------- Pasar al Look Ahead ----------
-// Crea una actividad del Look Ahead por ítem, en el Grupo LPS del ítem, con su Proyecto, CET / Servicio y las HH
-// estimadas repartidas en los días laborables. El ítem queda «En Look Ahead» y sus restricciones pasan a la actividad.
+// ---------- Pasar al Lookahead ----------
+// Crea una actividad del Lookahead por ítem, en el Grupo LPS del ítem, con su Proyecto, CET / Servicio y las HH
+// estimadas repartidas en los días laborables. El ítem queda «En Lookahead» y sus restricciones pasan a la actividad.
 async function pasarAlLookAhead(idsElegidos) {
   const semanas = semanasLookAhead();
   const candidatos = estado.items.filter(c => filtroConFecha(c) || filtroSinFecha(c)).filter(c => estadoItem(c) === 'backlog');
-  if (!candidatos.length) return toast('No hay ítems en backlog para pasar al Look Ahead.', 'info');
+  if (!candidatos.length) return toast('No hay ítems en backlog para pasar al Lookahead.', 'info');
   const marcados = new Set(idsElegidos || []);
   const cuerpo = html(`<div>
-    <div class="campo"><label>Semana del Look Ahead</label><select class="sel" data-sem>${semanas.map(s => `<option value="${s}">${esc(etiquetaSemana(s))}</option>`).join('')}</select></div>
-    <p class="nota">Las HH estimadas se reparten en los días laborables de la semana. Puede ajustarlas después en el Look Ahead.</p>
+    <div class="campo"><label>Semana del Lookahead</label><select class="sel" data-sem>${semanas.map(s => `<option value="${s}">${esc(etiquetaSemana(s))}</option>`).join('')}</select></div>
+    <p class="nota">Las HH estimadas se reparten en los días laborables de la semana. Puede ajustarlas después en el Lookahead.</p>
     <table class="simple" style="margin-top:8px"><tr><th></th><th>Prioridad</th><th>Responsable</th><th>Actividad</th><th>HH</th><th>Pasar al LA en</th></tr>
     ${candidatos.map(c => { const s = c.f_requerida ? semanaEntrada(c) : c.extra?.entra_en;
       return `<tr><td><input type="checkbox" value="${c.id}" ${marcados.has(c.id) ? 'checked' : ''}></td>
         <td>${esc(PRIORIDADES.find(p => p.value === c.extra?.prioridad)?.label || '')}</td><td>${esc(nombre(c.responsable_id))}</td>
         <td>${esc(c.descripcion)}</td><td>${num(Number(c.extra?.hh_estimadas) || 0)}</td><td>${s ? esc(semanaCorta(s)) : ''}</td></tr>`; }).join('')}</table></div>`);
-  modal({ titulo: 'Pasar al Look Ahead', cuerpo, ancho: 900, botones: [{ texto: 'Cancelar' }, { texto: 'Crear en el Look Ahead', clase: 'btn-primario', accion: async () => {
+  modal({ titulo: 'Pasar al Lookahead', cuerpo, ancho: 900, botones: [{ texto: 'Cancelar' }, { texto: 'Crear en el Lookahead', clase: 'btn-primario', accion: async () => {
     const ids = [...cuerpo.querySelectorAll('input:checked')].map(i => i.value);
     const semana = cuerpo.querySelector('[data-sem]').value;
     const sel = candidatos.filter(c => ids.includes(c.id));
     if (!sel.length) { toast('Marque al menos un ítem.', 'warn'); return false; }
     try {
       for (const c of sel) await crearActividadDeItem(c, semana);
-      ok(`${sel.length} actividad(es) creadas en el Look Ahead (${etiquetaSemana(semana)}).`);
+      ok(`${sel.length} actividad(es) creadas en el Lookahead (${etiquetaSemana(semana)}).`);
       await recargar(); reaplicarFiltroEstado();   // el ítem pasa de estado: se aplica el filtro de Estado
     } catch (e) { error(mensajeError(e)); return false; }
   } }] });

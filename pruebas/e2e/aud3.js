@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
   const a = await p.evaluate(async () => { const { api } = await import('./js/data/api.js'); return (await api.list('actividades', {})).find(x => x.descripcion === 'Solicitud aud3'); });
   chk(a && a.proyecto_id === ini.G && a.extra?.proyecto_id === ini.Q, 'desde la cartera: queda en el Grupo LPS elegido y con el proyecto de la cartera como Proyecto');
   const fila = t => p.locator('.tabulator-row', { hasText: t });
-  chk((await fila('Solicitud aud3').count()) === 1 && (await fila('Solicitud aud3').locator('[tabulator-field="_proyecto"]').innerText()).includes(ini.Qtxt), 'y se ve en el Look Ahead del grupo con su Proyecto');
+  chk((await fila('Solicitud aud3').count()) === 1 && (await fila('Solicitud aud3').locator('[tabulator-field="_proyecto"]').innerText()).includes(ini.Qtxt), 'y se ve en el Lookahead del grupo con su Proyecto');
   // Borrar el Proyecto de una fila con CET: se borra también su CET (si no, el proyecto «volvería»)
   const c = fila('Con CET aud3').locator('[tabulator-field="_proyecto"]');
   await c.dblclick(); await p.waitForTimeout(400); await p.locator('.tabulator-edit-list-item').first().click(); await p.waitForTimeout(1500);

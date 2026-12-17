@@ -12,7 +12,7 @@ const PASOS = [
   ['avance', '2. Avance de la semana en curso'],
   ['restricciones', '3. Restricciones'],
   ['compromisos', '4. Compromisos de la semana a planificar'],
-  ['lookahead', '5. Look Ahead'],
+  ['lookahead', '5. Lookahead'],
   ['acuerdos', '6. Acuerdos de mejora'],
 ];
 
@@ -142,7 +142,7 @@ const PINTORES = {
   },
   compromisos(c) {
     const de = estado.acts.filter(a => a.semana === estado.siguiente);
-    c.innerHTML = `<div class="aviso">Confirme qué actividades <b>SE HARÁN</b> la ${esc(etiquetaSemana(estado.siguiente))}. Comprométalas desde el Look Ahead (solo las que estén listas o con advertencia de restricción).</div>
+    c.innerHTML = `<div class="aviso">Confirme qué actividades <b>SE HARÁN</b> la ${esc(etiquetaSemana(estado.siguiente))}. Comprométalas desde el Lookahead (solo las que estén listas o con advertencia de restricción).</div>
       <div class="tarjeta"><table class="simple"><tr><th>Líder</th><th class="num">Comprometidas</th><th class="num">Listas sin comprometer</th><th class="num">Con restricción</th><th class="num">HH comprometidas</th><th>Carga</th></tr>
       ${estado.equipo.map(l => {
         const m = de.filter(a => a.responsable_id === l.id);
@@ -153,11 +153,11 @@ const PINTORES = {
         return `<tr><td>${esc(l.nombre)}</td><td class="num">${comp.length}</td><td class="num">${m.filter(a => !a.comprometida && a.estado_la === 'lista').length}</td>
           <td class="num">${m.filter(a => !a.comprometida && a.estado_la === 'con_restriccion').length}</td><td class="num">${num(hh)} / ${num(cap)}</td>
           <td style="min-width:120px"><div class="barra-prog" style="--bc:${colorCarga(ratio)}"><i style="width:${Math.min(100, (ratio || 0) * 100)}%"></i></div></td></tr>`;
-      }).join('')}</table><p><a class="btn btn-azul" href="#/lookahead">Abrir el Look Ahead para comprometer ›</a></p></div>`;
+      }).join('')}</table><p><a class="btn btn-azul" href="#/lookahead">Abrir el Lookahead para comprometer ›</a></p></div>`;
   },
   lookahead(c) {
     const semanas = semanasLookAhead();
-    c.innerHTML = `<div class="tarjeta"><h2>Actividades del Look Ahead</h2><table class="simple"><tr><th>Líder</th>${semanas.map(s => `<th class="num">${esc(etiquetaSemana(s).split('·')[0])}</th>`).join('')}</tr>
+    c.innerHTML = `<div class="tarjeta"><h2>Actividades del Lookahead</h2><table class="simple"><tr><th>Líder</th>${semanas.map(s => `<th class="num">${esc(etiquetaSemana(s).split('·')[0])}</th>`).join('')}</tr>
       ${estado.equipo.map(l => `<tr><td>${esc(l.nombre)}</td>${semanas.map(s => {
         const m = estado.acts.filter(a => a.semana === s && a.responsable_id === l.id && a.estado_la !== 'cancelada');
         const listas = m.filter(a => a.estado_la === 'lista' || a.comprometida).length;

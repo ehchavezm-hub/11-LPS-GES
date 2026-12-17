@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
   const sel = p.locator('.modal select');
   for (let i = 1; i < 2; i++) { const opts = await sel.nth(i).locator('option').evaluateAll(o => o.map(x => x.value).filter(Boolean)); if (opts.length) await sel.nth(i).selectOption(opts[0]); }
   await p.locator('.modal .btn-primario').click(); await p.waitForTimeout(1800);
-  console.log('Look Ahead: filas', a0, '→', await n());
+  console.log('Lookahead: filas', a0, '→', await n());
   await p.goto(B + '?demo&y=2#/plan'); await p.waitForTimeout(1800);
   const b0 = await n();
   await p.click('button:has-text("Recurrentes")'); await p.waitForTimeout(800);

@@ -22,7 +22,7 @@ const B = 'http://localhost:8099/';
   chk(await p.locator('.proy-lista', { hasText: 'Proyecto del líder' }).count() > 0, 'aparece en "Mis" proyectos de quien lo agregó');
   await p.click('.menu-proy [data-p="todos"]'); await p.waitForTimeout(300);
   chk(await p.locator('.proy-lista', { hasText: 'Proyecto del líder' }).count() > 0, 'y en "Todos" (lo ve todo el equipo)');
-  // 2. Agregar CET / Servicio con clic derecho en el título CET del Look Ahead
+  // 2. Agregar CET / Servicio con clic derecho en el título CET del Lookahead
   await p.goto(B + '?demo&y=1#/lookahead'); await p.waitForTimeout(2000);
   await p.click('.tabulator-col[tabulator-field="_cet"] .tabulator-col-title', { button: 'right' }); await p.waitForTimeout(300);
   const items = await p.$$eval('.tabulator-menu .tabulator-menu-item', i => i.map(x => x.textContent.trim()));

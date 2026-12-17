@@ -1,5 +1,5 @@
 // Pedido 182: filtro por Estado en la cabecera del Backlog, con casillas para elegir uno o varios. Al abrir viene marcado
-// «En backlog»; se pueden ver los otros estados; pasar un ítem al Look Ahead lo saca de la vista; no se borra nada.
+// «En backlog»; se pueden ver los otros estados; pasar un ítem al Lookahead lo saca de la vista; no se borra nada.
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
@@ -34,7 +34,7 @@ const { chromium } = require('playwright');
   await abrir();
   const opciones = await p.locator('.filtro-multi-pop label').allInnerTexts();
   console.log('  opciones:', opciones.join(' | '));
-  chk(opciones.map(x => x.trim()).join('|') === 'En backlog|En Look Ahead|Completada', 'opciones con casilla: En backlog, En Look Ahead, Completada');
+  chk(opciones.map(x => x.trim()).join('|') === 'En backlog|En Lookahead|Completada', 'opciones con casilla: En backlog, En Lookahead, Completada');
   chk(await casilla('backlog').isChecked() && !(await casilla('la').isChecked()) && !(await casilla('completada').isChecked()), 'viene marcada solo «En backlog»');
   let t = await visibles();
   chk(t.includes('Item pendiente') && t.includes('Item por pasar') && !t.includes('Item en LA') && !t.includes('Item hecho'), 'por defecto solo se ven los «En backlog»');
@@ -50,15 +50,15 @@ const { chromium } = require('playwright');
   await casilla('completada').uncheck(); await p.waitForTimeout(600);
   t = await visibles(); chk(['Item pendiente', 'Item en LA', 'Item hecho', 'Item por pasar'].every(x => t.includes(x)), 'sin ninguna marcada: sin filtro (se ven todos)');
   chk((await boton.innerText()).includes('—'), 'el botón muestra «—» sin filtro');
-  // Volver a «En backlog» y pasar un ítem al Look Ahead: sale de la vista
+  // Volver a «En backlog» y pasar un ítem al Lookahead: sale de la vista
   await casilla('backlog').check(); await p.waitForTimeout(600); await cerrar();
   chk((await boton.innerText()).includes('En backlog'), 'el botón vuelve a mostrar «En backlog»');
   await p.click('[data-a="pasar"]'); await p.waitForTimeout(600);
   const m = p.locator('.modal-fondo').last(); await m.locator(`input[type=checkbox][value="${ids.pasar}"]`).check();
   await m.locator('.btn-primario').click(); await p.waitForTimeout(2000);
-  t = await visibles(); chk(!t.includes('Item por pasar') && t.includes('Item pendiente'), 'al pasarlo al Look Ahead, el ítem sale de la vista');
+  t = await visibles(); chk(!t.includes('Item por pasar') && t.includes('Item pendiente'), 'al pasarlo al Lookahead, el ítem sale de la vista');
   await abrir(); await casilla('la').check(); await p.waitForTimeout(600); await cerrar();
-  t = await visibles(); chk(t.includes('Item por pasar') && t.includes('Item pendiente'), 'y aparece al marcar «En Look Ahead»');
+  t = await visibles(); chk(t.includes('Item por pasar') && t.includes('Item pendiente'), 'y aparece al marcar «En Lookahead»');
   const fin = await p.evaluate(async () => (await (await import('./js/data/api.js')).api.list('cartera', {})).length);
   chk(fin === ids.total, `ningún ítem se borró (${fin} de ${ids.total})`);
   chk(!errs.length, 'sin errores de página ' + errs.join(' / '));

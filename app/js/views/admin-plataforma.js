@@ -271,7 +271,7 @@ async function eliminarEmpresas(ids) {
   const d = await pedirDatos({
     titulo: lista.length > 1 ? `Eliminar ${lista.length} empresas` : `Eliminar la empresa ${lista[0].nombre}`, texto: 'Eliminar definitivamente',
     antes: `<div class="aviso error"><b>Se eliminarán por completo, con todos sus datos:</b><ul style="margin:6px 0 0 18px">${lista.map(cifras).join('')}</ul>
-      También su Look Ahead, plan semanal, restricciones, cartera, historial y las cuentas de sus usuarios. <b>No se puede deshacer.</b>
+      También su Lookahead, plan semanal, restricciones, cartera, historial y las cuentas de sus usuarios. <b>No se puede deshacer.</b>
       Si quiere conservar la información, use «Suspender» o descargue antes un respaldo.</div>`,
     campos: [{ name: 'confirmacion', label: `Para confirmar escriba: ${clave}`, required: true, full: true }],
   });
@@ -288,7 +288,7 @@ async function eliminarEmpresas(ids) {
 // Trabajar en otra empresa: el aplicativo completo pasa a mostrar sus datos
 export async function abrirEmpresa(a, { volverA = '#/admin' } = {}) {
   if (!a || a.id === store.area?.id) return;
-  if (!await confirmar(`¿Abrir la empresa "${a.nombre}"? El aplicativo completo (plan, Look Ahead, tablero…) pasará a mostrar los datos de esa empresa.`,
+  if (!await confirmar(`¿Abrir la empresa "${a.nombre}"? El aplicativo completo (plan, Lookahead, tablero…) pasará a mostrar los datos de esa empresa.`,
     { titulo: 'Abrir empresa', texto: 'Abrir' })) return;
   await api.adminUsuarios('usar_empresa', { area_id: a.id });
   try { localStorage.removeItem('lpsgt-proyecto'); } catch { /* opcional */ }
@@ -472,8 +472,8 @@ export async function panelEstructuraTodas(el, ctx, { area = '' } = {}) {
     const vivos = vis(datos.proyectos).filter(p => !['cerrado', 'rechazado'].includes(p.estado));
     const sinAdmin = vivos.filter(p => !lideresEf(p).length).length;
     el.innerHTML = cab(area ? `Estructura de la empresa: ${nombreEmp}` : 'Estructura de todas las empresas',
-      area ? 'Portafolio › Programa › Proyecto › Grupo LPS de esta empresa (en el Grupo LPS se registran su Look Ahead y su Plan semanal). Es la misma estructura que se ve en Plataforma › «Estructura de todas las empresas».'
-        : 'Empresa › Portafolio › Programa › Proyecto › Grupo LPS (en el Grupo LPS se registran su Look Ahead y su Plan semanal). Es la misma estructura que cada empresa ve en «Estructura de la empresa»: lo que cambie aquí se refleja allá.',
+      area ? 'Portafolio › Programa › Proyecto › Grupo LPS de esta empresa (en el Grupo LPS se registran su Lookahead y su Plan semanal). Es la misma estructura que se ve en Plataforma › «Estructura de todas las empresas».'
+        : 'Empresa › Portafolio › Programa › Proyecto › Grupo LPS (en el Grupo LPS se registran su Lookahead y su Plan semanal). Es la misma estructura que cada empresa ve en «Estructura de la empresa»: lo que cambie aquí se refleja allá.',
       `<button class="btn" data-nuevo="portafolios"${enArea}>+ Portafolio</button><button class="btn" data-nuevo="programas"${enArea}>+ Programa</button><button class="btn" data-nuevo="proyectos"${enArea}>+ Proyecto</button><button class="btn btn-primario" data-a="nuevo-sub">+ Grupo LPS</button>
        <button class="btn" data-a="xl-export">⬇ Descargar XLS</button><label class="btn" title="Cargar proyectos desde XLS">⬆ Cargar XLS<input type="file" accept=".xlsx,.xls" data-a="xl-import" style="display:none"></label><button class="btn" data-a="backup-completo" style="margin-left:auto;background:#1565c0;color:#fff;border-color:#1565c0" title="Descargar respaldo XLS de toda la estructura (todas las empresas)">💾 Backup completo</button>`) +
       `<div class="chips-cifras">
@@ -638,7 +638,7 @@ function elegirProyectoPadre() {
   if (!opciones.length) { error('Primero cree un proyecto: el Grupo LPS pertenece a un proyecto.'); return Promise.resolve(null); }
   let elegido = null;
   return pedirDatos({
-    titulo: 'Nuevo Grupo LPS', antes: 'Elija el proyecto al que pertenece. El Grupo LPS hereda su empresa, portafolio, programa y líderes; en él se registra el LPS (Look Ahead y Plan semanal).',
+    titulo: 'Nuevo Grupo LPS', antes: 'Elija el proyecto al que pertenece. El Grupo LPS hereda su empresa, portafolio, programa y líderes; en él se registra el LPS (Lookahead y Plan semanal).',
     campos: [{ name: 'padre_id', label: 'Proyecto', type: 'select', required: true, full: true, options: opciones }],
     alGuardar: d => { elegido = datos.proyectos.find(p => p.id === d.padre_id) || null; },
   }).then(() => elegido);
@@ -673,7 +673,7 @@ function pintarOrganigrama(cuerpo) {
     return `<div class="org-arbol"><ul>${nodo(caja('empresa', a.nombre, 'Empresa', a.id), hijos,
       raiz(proyectosDe(a.id).filter(p => !p.portafolio_id && !p.programa_id)).map(proy))}</ul></div>`;
   });
-  cuerpo.innerHTML = `<p class="nota">Haga clic en una tarjeta para editarla; 🗑 la elimina y <b>+</b> (en cada proyecto) le agrega un Grupo LPS. Los proyectos se listan en columna bajo su programa, portafolio o empresa. Las cajas naranjas son proyectos (con su administrador) y las azul oscuro, sus Grupos LPS, donde se registran el Look Ahead y el Plan semanal.</p>
+  cuerpo.innerHTML = `<p class="nota">Haga clic en una tarjeta para editarla; 🗑 la elimina y <b>+</b> (en cada proyecto) le agrega un Grupo LPS. Los proyectos se listan en columna bajo su programa, portafolio o empresa. Las cajas naranjas son proyectos (con su administrador) y las azul oscuro, sus Grupos LPS, donde se registran el Lookahead y el Plan semanal.</p>
     <div class="org-lienzo">${arboles.join('')}</div>`;
 }
 
@@ -888,7 +888,7 @@ async function editarNodo(tabla, x, { area, portafolio, programa, padre }) {
   let creado = null, mueveA = null;
   const promesa = pedirDatos({
     titulo: x ? `Editar ${que}: ${x.nombre || x.nombre_corto}` : padreP ? `Nuevo Grupo LPS de ${padreP.nombre_corto}` : `Nuevo ${que}${areaId ? ' en ' + (empresa(areaId)?.nombre || '') : ''}`,
-    antes: padreP ? 'El Grupo LPS hereda el portafolio, el programa y los líderes de su proyecto. El Look Ahead y el Plan semanal se registran en él.' : '',
+    antes: padreP ? 'El Grupo LPS hereda el portafolio, el programa y los líderes de su proyecto. El Lookahead y el Plan semanal se registran en él.' : '',
     valores: x || { estado: 'activo', portafolio_id: portafolio || '', programa_id: programa || '' },
     campos,
     alGuardar: async d => {
@@ -958,7 +958,7 @@ async function eliminarProyecto(x) {
     ok(`${sub[0].toUpperCase() + sub.slice(1)} eliminado.`);
     return true;
   }
-  const items = [h.subproyectos && `${h.subproyectos} Grupo(s) LPS`, h.actividades && `${h.actividades} actividad(es) del Look Ahead y del plan semanal`,
+  const items = [h.subproyectos && `${h.subproyectos} Grupo(s) LPS`, h.actividades && `${h.actividades} actividad(es) del Lookahead y del plan semanal`,
     h.restricciones && `${h.restricciones} restricción(es)`, h.cartera && `${h.cartera} registro(s) de cartera`].filter(Boolean);
   const d = await pedirDatos({
     titulo: `Eliminar el ${sub} ${x.nombre_corto}`, texto: 'Eliminar definitivamente',

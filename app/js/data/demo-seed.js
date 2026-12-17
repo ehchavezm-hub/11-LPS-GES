@@ -83,7 +83,7 @@ export function crearDatosDemo() {
     { id: uuid(), area_id: area, proyecto_id: proyectos[1].id, nombre: 'Revisión de ingeniería básica', fecha: sumarSemanas(lunes(), 1), estado: 'pendiente', created_at: ahora, updated_at: ahora },
   ];
 
-  // Actividades: 8 semanas cerradas + semana actual + Look Ahead de 3 semanas
+  // Actividades: 8 semanas cerradas + semana actual + Lookahead de 3 semanas
   const servicios = valores.servicios.map(v => v.id);
   const cncs = valores.cnc.filter(v => !v.codigo).map(v => v.id);
   const tareas = ['Revisión de planos de especialidades', 'Coordinación de modelo BIM', 'Respuesta a RFI pendientes',

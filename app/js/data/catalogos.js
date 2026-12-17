@@ -30,7 +30,7 @@ export const AYUDA_ESTADOS = {
     cancelado: 'Se dejó de hacer por decisión del equipo. No cuenta en el PAC.',
   },
   tipos_actividad: {
-    programada: 'Planificada desde el Look Ahead o al inicio de la semana.',
+    programada: 'Planificada desde el Lookahead o al inicio de la semana.',
     no_programada: 'Surgió durante la semana sin estar planificada (urgencia o pedido nuevo).',
   },
 };
@@ -54,7 +54,7 @@ export const LISTAS_INICIALES = [
     ['propuesto', 'Propuesto', '#EDC948', 1], ['activo', 'Activo', '#59A14F', 1], ['en_pausa', 'En pausa', '#BAB0AC', 1],
     ['cerrado', 'Cerrado', '#4E79A7', 1], ['rechazado', 'Rechazado', '#E15759', 1]]],
   ['tipos_actividad', 'Tipos de compromiso', [['programada', 'Programada', null, 1], ['no_programada', 'No programada', null, 1]]],
-  ['estados_la', 'Estados de Look Ahead', [
+  ['estados_la', 'Estados de Lookahead', [
     ['pendiente', 'Pendiente', '#BAB0AC', 1], ['con_restriccion', 'Con restricción', '#E15759', 1], ['lista', 'Lista', '#59A14F', 1],
     ['trasladada', 'Trasladada al plan', '#4E79A7', 1], ['cancelada', 'Cancelada', '#9E9E9E', 1]]],
   ['estados_compromiso', 'Estados de compromiso', [
@@ -87,9 +87,9 @@ export const PARAMETROS_INICIALES = {
   meta_pac: 0.8,
   umbral_ambar: 0.6,
   semanas_lookahead: 3,
-  // Backlog (pedido 179): semanas antes de la F. requerida en que se sugiere pasar el ítem al Look Ahead
+  // Backlog (pedido 179): semanas antes de la F. requerida en que se sugiere pasar el ítem al Lookahead
   anticipacion_la: 1,
-  // Look Ahead (pedidos 110 y 111): días en que se registra y qué semana planifica ('actual' = esa misma semana, 'siguiente' = la próxima)
+  // Lookahead (pedidos 110 y 111): días en que se registra y qué semana planifica ('actual' = esa misma semana, 'siguiente' = la próxima)
   look_ahead: { dias: [5], semana: 'siguiente' },
   horas_dia: 8,
   dias_laborables: [1, 2, 3, 4, 5],
@@ -115,7 +115,7 @@ export const ACCIONES = [
   ['crear_compromiso',    'Crear nuevos compromisos'],
   ['editar_compromiso',   'Editar compromisos existentes'],
   ['cerrar_compromiso',   'Cerrar compromisos al final de semana'],
-  ['ver_restriccion',     'Ver restricciones del Look Ahead'],
+  ['ver_restriccion',     'Ver restricciones del Lookahead'],
   ['crear_restriccion',   'Registrar nuevas restricciones'],
   ['editar_restriccion',  'Editar restricciones existentes'],
   ['resolver_restriccion','Marcar restricciones como levantadas'],
@@ -150,7 +150,7 @@ export const ROLES = {
   pendiente: 'Pendiente de aprobación',
 };
 
-/** Roles que planifican: tienen plan semanal, Look Ahead y PAC (equivale a public.rol_planifica). */
+/** Roles que planifican: tienen plan semanal, Lookahead y PAC (equivale a public.rol_planifica). */
 export const PLANIFICADORES = ['lider'];
 export const COLOR_ROL = { superadmin: '#1A365D', admin: '#E8762B', delegado: '#4E79A7', lider: '#59A14F', consulta: '#76B7B2', pendiente: '#BAB0AC' };
 

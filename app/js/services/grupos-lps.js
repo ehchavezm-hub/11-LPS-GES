@@ -1,4 +1,4 @@
-// Grupos LPS en el Look Ahead y el Plan semanal (pedido: cada proyecto puede tener varios Grupos LPS y cada grupo tiene
+// Grupos LPS en el Lookahead y el Plan semanal (pedido: cada proyecto puede tener varios Grupos LPS y cada grupo tiene
 // sus propias actividades).
 //  - Se registra solo dentro de un Grupo LPS: sin un grupo elegido en el menú no se crean filas (si la empresa tiene grupos).
 //  - Con un grupo elegido se ven solo sus actividades (la columna «Grupo LPS» va oculta).

@@ -1,4 +1,4 @@
-// Look Ahead (6.7): actividades de las próximas semanas, estado LA, restricciones y carga vs capacidad.
+// Lookahead (6.7): actividades de las próximas semanas, estado LA, restricciones y carga vs capacidad.
 import { api, mensajeError } from '../data/api.js';
 import { store, destinoActividad, equipo, on, esGestor, puede, puedeEditarActividad, lideres, nombre, proyecto, param, opciones, opcionesLideres, opcionesProyectos, enProyectoSel, esContenedor, haySeleccion, nombreSeleccion } from '../core/store.js';
 import { lunes, sumarSemanas, etiquetaSemana, esc, html, num, sumarDias, DIAS, pct } from '../core/util.js';
@@ -20,17 +20,17 @@ const semanasLA = () => semanasLookAhead();   // según Configuración → Pará
 export async function render(el, { query }) {
   estado = { resp: query.get('resp') || (esGestor() ? 'todos' : store.usuario.id), semanas: semanasLA(), acts: [], rests: [], ubic: [], colab: new Map() };
   const pag = html(`<div>
-    <div class="pagina-cab"><h1>Look Ahead</h1>
+    <div class="pagina-cab"><h1>Lookahead</h1>
       <span class="pagina-sub">${estado.semanas.length} semanas: ${esc(etiquetaSemana(estado.semanas[0]))} → ${esc(etiquetaSemana(estado.semanas.at(-1)).split('·')[0])}</span>
       <select class="sel" data-resp aria-label="Responsable"></select>
       <div class="pestanas pestanas-la">
-        <button data-v="la">🔭 Look Ahead</button>
+        <button data-v="la">🔭 Lookahead</button>
         <button data-v="carga">📊 Carga vs capacidad (HH) <span class="badge-alerta" data-alerta></span></button>
       </div><span data-proy></span>
       <span class="flex"></span><button class="btn btn-sm" data-a="pdf">🖨 PDF</button></div>
     <div data-vista="carga" class="oculto"><div class="tarjeta"><h2>Carga vs capacidad (HH)</h2><div data-carga></div></div></div>
     <div data-vista="la">
-    <div class="aviso">El Look Ahead responde <b>¿qué PUEDE hacerse?</b> Registre las actividades de las próximas semanas, identifique sus restricciones y márquelas como <b>Lista</b> cuando estén libres. El Look Ahead se registra los <b>${esc(diaLookAhead())}</b> y se compromete la <b>${esc(etiquetaSemana(estado.semanas[0]))}</b>${configLookAhead().semana === 'actual' ? ' (la misma semana)' : ' (la semana siguiente)'}. Puede cambiarlo en Configuración → Parámetros.</div>
+    <div class="aviso">El Lookahead responde <b>¿qué PUEDE hacerse?</b> Registre las actividades de las próximas semanas, identifique sus restricciones y márquelas como <b>Lista</b> cuando estén libres. El Lookahead se registra los <b>${esc(diaLookAhead())}</b> y se compromete la <b>${esc(etiquetaSemana(estado.semanas[0]))}</b>${configLookAhead().semana === 'actual' ? ' (la misma semana)' : ' (la semana siguiente)'}. Puede cambiarlo en Configuración → Parámetros.</div>
     <div class="barra" style="margin-bottom:10px">
       <button class="btn btn-sm btn-azul" data-a="comprometer" title="Pasar al Plan semanal las filas seleccionadas o las Listas de la ${esc(etiquetaSemana(estado.semanas[0]))}">✔ Comprometer ${esc(etiquetaSemana(estado.semanas[0]).split('·')[0].trim())}</button>
       <button class="btn btn-sm" data-a="plantilla" title="Generar actividades desde una plantilla de servicio (M-05)">🧩 Aplicar plantilla de servicio</button>
@@ -39,7 +39,7 @@ export async function render(el, { query }) {
     </div>
     <div data-grilla></div></div></div>`);
   el.append(pag);
-  // Dos subventanas: la grilla del Look Ahead y la carga vs capacidad (se recuerda la última elegida)
+  // Dos subventanas: la grilla del Lookahead y la carga vs capacidad (se recuerda la última elegida)
   const mostrarVista = v => {
     pag.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('activo', b.dataset.v === v));
     pag.querySelectorAll('[data-vista]').forEach(d => d.classList.toggle('oculto', d.dataset.vista !== v));
@@ -60,7 +60,7 @@ export async function render(el, { query }) {
   });
 
   grilla = crearGrilla(pag.querySelector('[data-grilla]'), {
-    id: 'lookahead', tabla: 'actividades', titulo: 'Look Ahead',
+    id: 'lookahead', tabla: 'actividades', titulo: 'Lookahead',
     columnas: columnasActividad({
       conGrupo: true,   // visible solo en la vista consolidada (varios Grupos LPS); ver grupos-lps.js
       modo: 'lookahead', semanasLA: estado.semanas, extras: {
@@ -164,7 +164,7 @@ function pintarCabecera() {
 }
 
 const acciones = {
-  async cet() {   // pedido 100: CET / Servicio nuevo sin salir del Look Ahead
+  async cet() {   // pedido 100: CET / Servicio nuevo sin salir del Lookahead
     const id = await (await import('./proyectos.js')).nuevoCETServicio({ proyectoId: store.proyectoSel || null });
     if (id) grilla.refrescar();
   },
@@ -211,7 +211,7 @@ const acciones = {
         descripcion: i.descripcion, resp2: i.resp2, orden: k,
         ...Object.fromEntries(DIAS.map(x => [`hh_${x}`, Number(i[`hh_${x}`]) || 0])),
       })));
-      ok(`${items.length} actividad(es) generadas. Las que caen fuera del horizonte del Look Ahead se verán al avanzar las semanas.`);
+      ok(`${items.length} actividad(es) generadas. Las que caen fuera del horizonte del Lookahead se verán al avanzar las semanas.`);
       await cargar();
     } catch (e) { error(mensajeError(e)); }
   },
@@ -237,7 +237,7 @@ const acciones = {
           estado: 'programado', estado_la: 'pendiente', origen: 'cartera', origen_id: c.id, cartera_id: c.id,
         })));
         for (const c of sel.filter(c => c.estado === 'abierta')) await api.update('cartera', c.id, { estado: 'en_proceso' }).catch(() => {});
-        ok(`${sel.length} actividad(es) creadas en el Look Ahead.`);
+        ok(`${sel.length} actividad(es) creadas en el Lookahead.`);
         await cargar();
       } catch (e) { error(mensajeError(e)); return false; }
     } }] });
@@ -254,6 +254,6 @@ const acciones = {
         { titulo: 'Restricciones', ancho: 180, valor: a => restriccionesActivas(a.id, estado.rests).map(r => r.descripcion).join('; ') },
       ], de);
     }
-    imprimirPDF('Look Ahead', cuerpo, { orientacion: 'landscape' });
+    imprimirPDF('Lookahead', cuerpo, { orientacion: 'landscape' });
   },
 };

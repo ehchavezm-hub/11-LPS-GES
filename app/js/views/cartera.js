@@ -48,7 +48,7 @@ export async function render(el, params) {
     derivar: derivarProyectoServicio,   // proyecto → gerencia y CET / Servicio; CET ↔ Servicio
     camposCalc: ['created_at', 'updated_at', 'created_by', 'solicitante_id'],
     alGuardar: () => cargarSilencioso(),
-    menuFila: c => [{ label: '🔭 Crear actividad en el Look Ahead', action: () => crearActividad(c) }],
+    menuFila: c => [{ label: '🔭 Crear actividad en el Lookahead', action: () => crearActividad(c) }],
   });
   desuscribir.push(api.subscribe(['cartera'], ev => { grilla.aplicarRemoto(ev, filtro); cargarSilencioso(); }));
   desuscribir.push(on('proyecto', () => pintar()));
@@ -70,7 +70,7 @@ export function columnasCartera() {
     { field: 'solicitante', title: 'Solicitante', tipo: 'texto', ancho: 140, formato: (v, c) => esc(v || nombre(c.solicitante_id)) },
     { field: 'gerencia_id', title: 'Gerencia', tipo: 'lista', ancho: 95, opciones: () => opciones('gerencias').map(o => ({ ...o, label: o.value ? (store.valores.get(o.value)?.codigo || o.label) : o.label })) },
     { field: 'proyecto_id', title: 'Proyecto / Proceso', tipo: 'lista', ancho: 180, opciones: opcionesProyectos },
-    la.get('_cet'), la.get('servicio_id'),   // CET y Servicio enlazados, igual que en el Plan y el Look Ahead
+    la.get('_cet'), la.get('servicio_id'),   // CET y Servicio enlazados, igual que en el Plan y el Lookahead
     { field: 'descripcion', title: 'Descripción', tipo: 'textoLargo', ancho: 280 },
     { field: 'responsable_id', title: 'Responsable', tipo: 'lista', ancho: 130, opciones: opcionesLideres },
     { field: 'resp2', title: 'Resp. 2', tipo: 'texto', ancho: 100 },
@@ -147,7 +147,7 @@ async function aceptar(c) {
       { name: 'f_comprometida', label: 'Fecha comprometida', type: 'date', required: true },
       { name: 'criticidad_id', label: 'Criticidad', type: 'select', options: opciones('criticidad'), value: c.criticidad_id },
       { name: 'tipo_id', label: 'Tipo', type: 'select', options: opciones('tipos_cartera'), value: c.tipo_id },
-      { name: 'semana_la', label: 'Crear actividad en el Look Ahead', type: 'select',
+      { name: 'semana_la', label: 'Crear actividad en el Lookahead', type: 'select',
         options: [{ value: '', label: 'No por ahora' }, ...semanasLookAhead().map(s => ({ value: s, label: etiquetaSemana(s) }))] },
     ],
     alGuardar: async d => {
@@ -179,7 +179,7 @@ async function crearActividad(c, semana) {
       estado: 'programado', estado_la: 'pendiente', origen: c.origen === 'solicitud' ? 'solicitud' : 'cartera', origen_id: c.id, cartera_id: c.id,
     });
     if (c.estado === 'abierta') await api.update('cartera', c.id, { estado: 'en_proceso' }).catch(() => {});
-    ok(`Actividad creada en el Look Ahead (${etiquetaSemana(sem)}).`);
+    ok(`Actividad creada en el Lookahead (${etiquetaSemana(sem)}).`);
   } catch (e) { error(mensajeError(e)); }
 }
 

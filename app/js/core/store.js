@@ -177,8 +177,8 @@ export function opcionesEstado(clave) {
 
 export function param(clave) { return store.parametros[clave] ?? PARAMETROS_INICIALES[clave]; }
 
-// ---------- Look Ahead (pedido 110) ----------
-// Configuración → Parámetros: día en que se registra el Look Ahead y si planifica esa misma semana o la siguiente.
+// ---------- Lookahead (pedido 110) ----------
+// Configuración → Parámetros: día en que se registra el Lookahead y si planifica esa misma semana o la siguiente.
 export function configLookAhead() {
   const c = { ...PARAMETROS_INICIALES.look_ahead, ...(param('look_ahead') || {}) };
   // Varios días (pedido 111); se acepta el formato anterior de un solo día ("dia")
@@ -186,9 +186,9 @@ export function configLookAhead() {
   const dias = [...new Set(lista.length ? lista : [5])].sort((a, b) => a - b);
   return { dias, ultimo: dias.at(-1), semana: c.semana === 'actual' ? 'actual' : 'siguiente' };
 }
-/** Primera semana del Look Ahead: la que se planifica y se compromete (la actual o la siguiente). */
+/** Primera semana del Lookahead: la que se planifica y se compromete (la actual o la siguiente). */
 export function semanaInicioLA() { return configLookAhead().semana === 'actual' ? lunes() : sumarSemanas(lunes(), 1); }
-/** Semanas del horizonte del Look Ahead, desde semanaInicioLA(). */
+/** Semanas del horizonte del Lookahead, desde semanaInicioLA(). */
 export function semanasLookAhead() {
   const n = Number(param('semanas_lookahead')) || 3;
   return Array.from({ length: n }, (_, i) => sumarSemanas(semanaInicioLA(), i));
@@ -210,7 +210,7 @@ export function diasReunion() {
 const unirDias = ds => { const n = ds.map(d => DIAS_NOMBRE[d - 1].toLowerCase()); return n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n.at(-1)}` : n[0]; };
 /** "viernes", "viernes y sábado"… */
 export function textoDiasReunion() { return unirDias(diasReunion()); }
-/** Días de cierre semanal (casillas, como el Look Ahead). Los parámetros anteriores guardaban un solo "dia". */
+/** Días de cierre semanal (casillas, como el Lookahead). Los parámetros anteriores guardaban un solo "dia". */
 export function diasCierre() {
   const c = { ...PARAMETROS_INICIALES.cierre, ...(param('cierre') || {}) };
   const lista = (Array.isArray(c.dias) && c.dias.length ? c.dias : [c.dia ?? 5]).map(Number).filter(d => d >= 1 && d <= 7);

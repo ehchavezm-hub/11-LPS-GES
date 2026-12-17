@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
   const la = await cab();
   await p.goto(B + '?demo&y=2#/plantillas'); await p.waitForTimeout(1800);
   const rec = await cab();
-  console.log('Look Ahead :', la.join(' | '));
+  console.log('Lookahead :', la.join(' | '));
   console.log('Recurrentes:', rec.join(' | '));
   console.log('Primeras columnas iguales:', JSON.stringify(rec) === JSON.stringify(la.slice(0, rec.length)) ? 'OK' : 'DIFIEREN');
   // Probar edición: CET → Servicio y HH total

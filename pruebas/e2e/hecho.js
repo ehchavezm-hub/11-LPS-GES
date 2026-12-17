@@ -47,7 +47,7 @@ const { chromium } = require('playwright');
   await p.goto(B + '?demo#/plan'); await p.waitForTimeout(2200);
   const t = await p.locator('[data-grilla] .tabulator-row').allInnerTexts();
   chk(t.some(x => x.includes('Taller de lecciones aprendidas')), 'aparece en el Plan semanal (cuenta en el PAC)');
-  // «Pasar al Look Ahead» sigue igual (comparte el mismo código): crea la actividad sin comprometer, con sus HH
+  // «Pasar al Lookahead» sigue igual (comparte el mismo código): crea la actividad sin comprometer, con sus HH
   const c2 = await p.evaluate(async () => { const { api } = await import('./js/data/api.js'); const s = await import('./js/core/store.js');
     const [c] = await api.insert('cartera', { area_id: s.store.area.id, origen: 'interna', estado: 'abierta', responsable_id: s.store.usuario.id, proyecto_id: s.store.proyectoSel,
       descripcion: 'Revisar entregables', extra: { prioridad: 'media', hh_estimadas: 4 } }); return c.id; });
@@ -58,7 +58,7 @@ const { chromium } = require('playwright');
   const a2 = await p.evaluate(async (c2) => { const { api } = await import('./js/data/api.js'); const a = (await api.list('actividades', {})).find(x => x.cartera_id === c2);
     return a && { comprometida: a.comprometida, estado: a.estado, estado_la: a.estado_la, hh: ['lu', 'ma', 'mi', 'ju', 'vi', 'sa', 'do'].reduce((s, d) => s + (Number(a['hh_' + d]) || 0), 0) }; }, c2);
   console.log('  pasar al LA:', JSON.stringify(a2));
-  chk(a2 && a2.comprometida === false && a2.estado === 'programado' && a2.estado_la === 'pendiente' && a2.hh === 4, '«Pasar al Look Ahead» sigue igual');
+  chk(a2 && a2.comprometida === false && a2.estado === 'programado' && a2.estado_la === 'pendiente' && a2.hh === 4, '«Pasar al Lookahead» sigue igual');
   chk(!errs.length, 'sin errores de página ' + errs.join(' / '));
   await b.close(); console.log(fallas.length ? `FALLAS: ${fallas.length}` : 'SIN ERRORES'); process.exit(fallas.length ? 1 : 0);
 })();

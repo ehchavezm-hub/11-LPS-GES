@@ -1,4 +1,4 @@
-// Definición de columnas de la grilla de actividades (Plan semanal y Look Ahead) + columnas personalizadas.
+// Definición de columnas de la grilla de actividades (Plan semanal y Lookahead) + columnas personalizadas.
 import { PRIORIDADES, prioridadActividad } from './prioridades.js';
 import { store, opciones, valoresLista, opcionesLideres, opcionesProyectos, opcionesEstado, colorEstado, proyecto, servicioDeProyecto, proyectoDeServicio, servicioSirve, esContenedor, opcionesServicio, esGestor, textoEstado, param } from '../core/store.js';
 import { DIAS, DIAS_CORTOS, sumarDias, fmtCorto, esc, etiquetaSemana } from '../core/util.js';
@@ -21,7 +21,7 @@ export function columnasPersonalizadas(grilla) {
  * semana: lunes de referencia (en plan) para poner fechas en las columnas de días
  * extras: { restricciones: Map(actId → n), colaboracion: Map(actId → n), abrir(row) }
  */
-// conGrupo: incluye la columna «Grupo LPS» (solo Plantillas; el Plan y el Look Ahead la ocultan, pedido d8: el grupo es
+// conGrupo: incluye la columna «Grupo LPS» (solo Plantillas; el Plan y el Lookahead la ocultan, pedido d8: el grupo es
 // el elegido en el menú y la actividad se guarda en él)
 export function columnasActividad({ modo, semana, semanasLA = [], extras = {}, conGrupo = false }) {
   const dias = DIAS.map((d, i) => ({
@@ -75,7 +75,7 @@ export function columnasActividad({ modo, semana, semanasLA = [], extras = {}, c
   if (modo === 'plan') {
     cols.push(
       { field: 'tipo', title: 'Tipo', tipo: 'lista', ancho: 115, opciones: () => opcionesEstado('tipos_actividad') },
-      { field: 'estado', title: 'Estado', tipo: 'lista', ancho: 125, colorear: true,
+      { field: 'estado', title: 'Estado', tipo: 'lista', ancho: 125, colorear: true, multiple: true,   // filtro de cabecera con casillas (pedido 183)
         opciones: () => opcionesEstado('estados_compromiso').map(o => ({ ...o, color: colorEstado('estados_compromiso', o.value) })) },
       { field: 'cnc_id', title: 'CNC', tipo: 'lista', ancho: 190, opciones: () => opciones('cnc'),
         ayuda: 'Causa de no cumplimiento (obligatoria si no se completó)',
@@ -84,7 +84,7 @@ export function columnasActividad({ modo, semana, semanasLA = [], extras = {}, c
     );
   } else {
     cols.push(
-      { field: 'estado_la', title: 'Estado LA', tipo: 'lista', ancho: 135, colorear: true,
+      { field: 'estado_la', title: 'Estado LA', tipo: 'lista', ancho: 140, colorear: true, multiple: true,   // filtro de cabecera con casillas (pedido 183)
         opciones: () => opcionesEstado('estados_la').map(o => ({ ...o, color: colorEstado('estados_la', o.value) })) },
     );
   }
@@ -125,11 +125,11 @@ const opcionesProyectoAtendido = (gerencia = null) => [{ value: null, label: '�
   .map(p => ({ value: p.id, label: `${p.codigo} · ${p.nombre_corto}` })).sort((a, b) => a.label.localeCompare(b.label))];
 
 /**
- * Proyecto, Gerencia y CET / Servicio van juntos (Plan, Look Ahead, Plantillas y Cartera):
+ * Proyecto, Gerencia y CET / Servicio van juntos (Plan, Lookahead, Plantillas y Cartera):
  * al elegir un proyecto se completan su gerencia y su CET / Servicio (si la lista tiene uno solo asociado);
  * al elegir un CET o un Servicio se completa el otro y, si la fila no tiene proyecto, el proyecto de ese servicio.
  */
-// atendido: fila de actividad (Plan / Look Ahead) con «Proyecto» atendido y guardado en extra.proyecto_id (d7/d10)
+// atendido: fila de actividad (Plan / Lookahead) con «Proyecto» atendido y guardado en extra.proyecto_id (d7/d10)
 export function derivarProyectoServicio(fila, cambios, { atendido = false, antes = {} } = {}) {
   const d = {};
   // r1: Proyecto y CET / Servicio son independientes. El Proyecto elegido se guarda en la actividad (extra.proyecto_id)

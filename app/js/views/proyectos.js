@@ -290,7 +290,7 @@ export async function nuevoCETServicio({ proyectoId = null } = {}) {
   let creado = null;
   await pedirDatos({
     titulo: 'Agregar CET / Servicio', texto: 'Agregar',
-    antes: 'El CET / Servicio queda disponible para todo el equipo en el Plan, el Look Ahead, las Plantillas y la Cartera.',
+    antes: 'El CET / Servicio queda disponible para todo el equipo en el Plan, el Lookahead, las Plantillas y la Cartera.',
     valores: { proyecto_id: proyectoId || store.proyectoSel || '' },
     campos: [
       { name: 'proyecto_id', label: 'Proyecto', type: 'select', options: opcionesProyectos().map(o => ({ value: o.value ?? '', label: o.label })) },
@@ -330,7 +330,7 @@ export async function formularioProyecto(p = null, { sub = false } = {}) {
   const d = await pedirDatos({
     titulo: p ? 'Editar proyecto' : sub ? (crea ? 'Nuevo Grupo LPS' : 'Proponer Grupo LPS') : crea ? 'Nuevo proyecto' : 'Proponer proyecto',
     texto: p ? 'Guardar' : crea ? 'Crear' : 'Enviar propuesta',
-    antes: [sub ? 'El Grupo LPS pertenece a un proyecto: hereda su gerencia, portafolio, programa y líderes. En él se registra el LPS (Look Ahead y Plan semanal).' : '',
+    antes: [sub ? 'El Grupo LPS pertenece a un proyecto: hereda su gerencia, portafolio, programa y líderes. En él se registra el LPS (Lookahead y Plan semanal).' : '',
       !crea && !p ? 'Quedará "Propuesto" hasta que el administrador lo apruebe. Mientras tanto ya puede registrar actividades en él.' : ''].filter(Boolean).join(' '),
     valores: p || { estado: 'activo', ...(sub ? { padre_id: padreSugerido } : {}) },
     campos: sub ? [

@@ -36,7 +36,7 @@ export async function render(el, params) {
     derivar: (r, c) => ('estado' in c && c.estado === 'levantada' && !r.f_levantada ? { f_levantada: hoy() } : 'estado' in c && c.estado !== 'levantada' ? { f_levantada: null } : {}),
     claseFila: r => atraso(r) > 0 ? 'fila-alerta' : '',
     camposCalc: ['created_at', 'updated_at', 'created_by'],
-    // Cambiar el estado de una restricción (o eliminarla) actualiza el Estado LA de su actividad, igual que en el Look Ahead
+    // Cambiar el estado de una restricción (o eliminarla) actualiza el Estado LA de su actividad, igual que en el Lookahead
     alEditar: (r, campo) => { if (campo === 'estado' && r.actividad_id) porSincronizar.add(r.actividad_id); },
     eliminar: async r => { await api.remove('restricciones', r.id); if (r.actividad_id) porSincronizar.add(r.actividad_id); },
     alGuardar: async () => {
@@ -44,7 +44,7 @@ export async function render(el, params) {
       await Promise.all(ids.map(sincronizarEstadoLA));
       cargarSilencioso();
     },
-    vacio: 'Sin restricciones. Agréguelas desde aquí o desde el Look Ahead (columna 🚧).',
+    vacio: 'Sin restricciones. Agréguelas desde aquí o desde el Lookahead (columna 🚧).',
   });
   desuscribir.push(api.subscribe(['restricciones'], ev => { grilla.aplicarRemoto(ev, filtro); cargarSilencioso(); }));
   desuscribir.push(on('proyecto', () => pintar()));

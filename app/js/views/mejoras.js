@@ -35,7 +35,7 @@ export async function render(el) {
   el.querySelector('[data-a="nueva"]').onclick = async () => {
     await pedirDatos({ titulo: 'Nueva solicitud de mejora',
       campos: [{ name: 'titulo', label: 'Título', required: true, full: true }, { name: 'descripcion', label: 'Descripción', type: 'textarea', required: true },
-        { name: 'pantalla', label: 'Pantalla', type: 'select', options: ['Plan semanal', 'Look Ahead', 'Restricciones', 'Cartera', 'Tablero', 'Reunión', 'Equipo', 'Proyectos', 'Configuración', 'Otra'].map(v => ({ value: v, label: v })) },
+        { name: 'pantalla', label: 'Pantalla', type: 'select', options: ['Plan semanal', 'Lookahead', 'Restricciones', 'Cartera', 'Tablero', 'Reunión', 'Equipo', 'Proyectos', 'Configuración', 'Otra'].map(v => ({ value: v, label: v })) },
         { name: 'prioridad', label: 'Prioridad sugerida', type: 'select', options: [{ value: 'alta', label: 'Alta' }, { value: 'media', label: 'Media' }, { value: 'baja', label: 'Baja' }], value: 'media' }],
       alGuardar: async d => { await api.insert('solicitudes_cambio', { ...d, area_id: store.area.id, autor_id: store.usuario.id }); ok('Solicitud registrada. ¡Gracias!'); } });
     render(el);

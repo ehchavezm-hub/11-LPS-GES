@@ -1,4 +1,4 @@
-// Backlog del Grupo LPS: menú, columnas (en orden), registrar, restricciones, pasar al Look Ahead; sin tocar otros datos.
+// Backlog del Grupo LPS: menú, columnas (en orden), registrar, restricciones, pasar al Lookahead; sin tocar otros datos.
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
@@ -21,10 +21,10 @@ const { chromium } = require('playwright');
   });
   const antes = await conteo();
   await p.goto(B + '?demo#/backlog'); await p.waitForTimeout(2200);
-  // Menú: «Backlog» justo debajo de «Look Ahead»
+  // Menú: «Backlog» justo debajo de «Lookahead»
   const menu = (await p.locator('nav a, .nav-modulos a').allInnerTexts()).map(t => t.trim().replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/, ''));
-  const iLA = menu.findIndex(t => t.startsWith('Look Ahead'));
-  chk(iLA >= 0 && menu[iLA + 1]?.startsWith('Backlog'), `menú: «Backlog» debajo de «Look Ahead» (${menu.slice(iLA, iLA + 2).join(' → ')})`);
+  const iLA = menu.findIndex(t => t.startsWith('Lookahead'));
+  chk(iLA >= 0 && menu[iLA + 1]?.startsWith('Backlog'), `menú: «Backlog» debajo de «Lookahead» (${menu.slice(iLA, iLA + 2).join(' → ')})`);
   // Columnas en el orden aprobado
   const titulos = (await p.evaluate(() => [...document.querySelectorAll('[data-grilla] .tabulator-col')].filter(c => c.offsetParent !== null)
     .map(c => c.querySelector('.tabulator-col-title')?.innerText.trim() || ''))).filter(Boolean);
@@ -53,19 +53,19 @@ const { chromium } = require('playwright');
   await p.locator('.modal').last().locator('[name="descripcion"]').fill('Falta información del cliente');
   await p.locator('.modal').last().locator('.modal-pie .btn-primario').click(); await p.waitForTimeout(800);
   await p.locator('.modal-pie button:has-text("Cerrar")').first().click(); await p.waitForTimeout(800);
-  // Pasar al Look Ahead
+  // Pasar al Lookahead
   await p.click('[data-a="pasar"]'); await p.waitForTimeout(500);
   await p.locator('.modal tr', { hasText: 'Preparar informe mensual' }).locator('input[type=checkbox]').check();
-  await p.click('.modal-pie button:has-text("Crear en el Look Ahead")'); await p.waitForTimeout(1800);
+  await p.click('.modal-pie button:has-text("Crear en el Lookahead")'); await p.waitForTimeout(1800);
   const r = await p.evaluate(async id => { const { api } = await import('./js/data/api.js');
     const a = (await api.list('actividades', {})).find(x => x.cartera_id === id);
     const rs = (await api.list('restricciones', {})).filter(x => x.extra?.cartera_id === id);
     return a && { grupo: a.proyecto_id, hh: a.hh_total, estado_la: a.estado_la, rest: rs.map(x => x.actividad_id === a.id) }; }, item.id);
   console.log('  actividad creada:', JSON.stringify(r));
-  chk(r && r.grupo === ini.G && Number(r.hh) === 10, 'pasa al Look Ahead en el mismo Grupo LPS con las 10 HH repartidas');
+  chk(r && r.grupo === ini.G && Number(r.hh) === 10, 'pasa al Lookahead en el mismo Grupo LPS con las 10 HH repartidas');
   chk(r && r.rest.length === 1 && r.rest[0] && r.estado_la === 'con_restriccion', 'su restricción pasa a la actividad (Estado LA «Con restricción»)');
   await p.waitForTimeout(800);
-  chk(/En Look Ahead/.test(await p.locator('.tabulator-row', { hasText: 'Preparar informe mensual' }).innerText()), 'el ítem queda «En Look Ahead»');
+  chk(/En Lookahead/.test(await p.locator('.tabulator-row', { hasText: 'Preparar informe mensual' }).innerText()), 'el ítem queda «En Lookahead»');
   const despues = await conteo();
   console.log('  conteos:', JSON.stringify(antes), '→', JSON.stringify(despues));
   chk(despues.actividades === antes.actividades + 1 && despues.cartera === antes.cartera + 1 && despues.restricciones === antes.restricciones + 1

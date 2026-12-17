@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
   console.log('Título de la página al imprimir:', await p.evaluate(() => window.__t));
   await p.goto(B + '?demo&y=2#/lookahead'); await p.waitForTimeout(1800);
   await p.locator('button:has-text("PDF")').first().click(); await p.waitForTimeout(1500);
-  console.log('PDF del Look Ahead (pantalla):', await p.inputValue('.vista-pdf [data-o="archivo"]')); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  console.log('PDF del Lookahead (pantalla):', await p.inputValue('.vista-pdf [data-o="archivo"]')); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
   const [d] = await Promise.all([p.waitForEvent('download'), p.click('[data-a="excel"]')]);
   console.log('Excel:', d.suggestedFilename());
   console.log(errs.length ? errs : 'SIN ERRORES');

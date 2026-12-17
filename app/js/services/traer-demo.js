@@ -37,7 +37,7 @@ export const ORDEN = ['proyectos', 'proyecto_lideres', 'proyecto_favoritos', 'hi
 
 export const NOMBRES = {
   proyectos: 'Proyectos', proyecto_lideres: 'Líderes de proyecto', proyecto_favoritos: 'Favoritos', hitos: 'Hitos', cartera: 'Cartera',
-  plantillas: 'Plantillas', plantilla_items: 'Ítems de plantilla', actividades: 'Actividades (Plan y Look Ahead)',
+  plantillas: 'Plantillas', plantilla_items: 'Ítems de plantilla', actividades: 'Actividades (Plan y Lookahead)',
   restricciones: 'Restricciones', cierres: 'Cierres de semana', pac_historico: 'PAC histórico', ubicaciones_dia: 'Ubicaciones (capacidad)',
   reuniones: 'Reuniones', acuerdos: 'Acuerdos', comentarios: 'Comentarios', enlaces: 'Enlaces', columnas_personalizadas: 'Columnas personalizadas',
   organigrama_nodos: 'Organigrama', solicitudes_cambio: 'Solicitudes de mejora', lista_valores: 'Valores de listas', listas: 'Listas',

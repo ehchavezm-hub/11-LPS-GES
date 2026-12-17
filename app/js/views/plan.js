@@ -140,7 +140,7 @@ function respNuevo() { return estado.resp !== 'todos' ? estado.resp : store.usua
 
 function nuevaFila() {
   const p = store.proyectoSel ? proyecto(store.proyectoSel) : null;
-  // Programada mientras la semana se esté planificando (con Look Ahead de la misma semana: hasta el día de registro)
+  // Programada mientras la semana se esté planificando (con Lookahead de la misma semana: hasta el día de registro)
   const empezo = !semanaEnPlanificacion(estado.semana);
   return {
     area_id: store.area.id, semana: estado.semana, responsable_id: respNuevo(), comprometida: true,
@@ -220,14 +220,14 @@ function pintarCabecera() {
   aviso.innerHTML = [
     cerradaResp ? `<div class="aviso ok">🔒 La semana de ${esc(nombre(resp))} está cerrada${estado.cierres.find(c => c.responsable_id === resp)?.automatico ? ' (cierre automático)' : ''}. ${esGestor() ? 'Puede reabrirla si necesita corregir algo.' : 'Solo el administrador o delegado puede reabrirla.'}</div>` : '',
     !resp ? `<div class="aviso">Semanas cerradas: <b>${cerradosEquipo}</b> de ${lideres().length} líderes. Elija un responsable para cerrar o reabrir su semana.</div>` : '',
-    pendientesLA.length ? `<div class="aviso warn">Hay ${pendientesLA.length} actividad(es) del Look Ahead de esta semana aún no comprometidas. Use "Traer del Look Ahead".</div>` : '',
+    pendientesLA.length ? `<div class="aviso warn">Hay ${pendientesLA.length} actividad(es) del Lookahead de esta semana aún no comprometidas. Use "Traer del Lookahead".</div>` : '',
     estado.semana < actual && resp && !cerradaResp ? `<div class="aviso warn">Esta semana ya pasó y aún no está cerrada. Complete estados, CNC y HH reales y ciérrela.</div>` : '',
   ].join('');
 
   const puedeOperar = resp && (resp === yo || puede('cerrar_semana')) ;
   const acc = pag.querySelector('[data-acciones]');
   acc.innerHTML = `
-    <button class="btn btn-sm" data-a="traer" title="Comprometer las actividades listas del Look Ahead de esta semana">⬇ Traer del Look Ahead</button>
+    <button class="btn btn-sm" data-a="traer" title="Comprometer las actividades listas del Lookahead de esta semana">⬇ Traer del Lookahead</button>
     <button class="btn btn-sm" data-a="recurrentes" title="Agregar las actividades recurrentes de su plantilla">🔁 Recurrentes</button>
     <button class="btn btn-sm" data-a="arrastrar" title="Copiar las no completadas de la semana anterior">↪ Arrastrar no completadas</button>
     <button class="btn btn-sm" data-a="completar" title="Marcar las seleccionadas o todas como completadas">✔ Marcar estados…</button>
@@ -268,14 +268,14 @@ const acciones = {
     const resp = estado.resp === 'todos' ? null : estado.resp;
     const cands = estado.acts.filter(a => !a.comprometida && a.estado_la !== 'cancelada' &&
       (!resp || a.responsable_id === resp) && puedeEditarActividad(a) && enProyectoSel(a.proyecto_id));
-    if (!cands.length) return toast('No hay actividades del Look Ahead pendientes de comprometer en esta semana.', 'info');
+    if (!cands.length) return toast('No hay actividades del Lookahead pendientes de comprometer en esta semana.', 'info');
     const cuerpo = html(`<div><p>Seleccione las actividades que se comprometen esta semana:</p>
       <table class="simple"><tr><th></th><th>Responsable</th><th>Actividad</th><th>Estado LA</th><th class="num">HH</th></tr>
       ${cands.map(a => `<tr><td><input type="checkbox" value="${a.id}" ${['lista', 'trasladada'].includes(a.estado_la) ? 'checked' : ''}></td><td>${esc(nombre(a.responsable_id))}</td>
         <td>${esc(a.descripcion)}</td><td>${esc(textoEstado('estados_la', a.estado_la))}${restriccionesActivas(a.id, estado.rests).length ? ' 🚧' : ''}</td>
         <td class="num">${num(a.hh_total)}</td></tr>`).join('')}</table></div>`);
     modal({
-      titulo: 'Traer del Look Ahead', cuerpo, ancho: 820, botones: [{ texto: 'Cancelar' }, { texto: 'Comprometer', clase: 'btn-primario', accion: async () => {
+      titulo: 'Traer del Lookahead', cuerpo, ancho: 820, botones: [{ texto: 'Cancelar' }, { texto: 'Comprometer', clase: 'btn-primario', accion: async () => {
         const ids = [...cuerpo.querySelectorAll('input:checked')].map(i => i.value);
         const sel = cands.filter(a => ids.includes(a.id));
         if (!sel.length) return;
@@ -409,7 +409,7 @@ async function moverSemana(a) {
   if (!a.id) return;
   try {
     await api.update('actividades', a.id, { semana: sumarSemanas(a.semana, 1), comprometida: false, estado_la: 'pendiente', estado: 'programado', cnc_id: null });
-    ok('Actividad movida al Look Ahead de la semana siguiente.');
+    ok('Actividad movida al Lookahead de la semana siguiente.');
     await cargar();
   } catch (e) { error(mensajeError(e)); }
 }

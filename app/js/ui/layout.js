@@ -13,8 +13,8 @@ export const NAV = [
   { ruta: '/admin', ico: 'admin', texto: 'Administración', si: esAdmin, prefijo: '/admin' },
   { grupo: 'Planificación' },
   { ruta: '/plan', ico: 'plan', texto: 'Plan semanal', si: esStaff },
-  { ruta: '/lookahead', ico: 'lookahead', texto: 'Look Ahead', si: esStaff },
-  { ruta: '/backlog', ico: 'backlog', texto: 'Backlog', si: esStaff },   // trabajo pendiente del Grupo LPS, antes del Look Ahead
+  { ruta: '/lookahead', ico: 'lookahead', texto: 'Lookahead', si: esStaff },
+  { ruta: '/backlog', ico: 'backlog', texto: 'Backlog', si: esStaff },   // trabajo pendiente del Grupo LPS, antes del Lookahead
   { ruta: '/restricciones', ico: 'restricciones', texto: 'Restricciones', si: esStaff },
   { ruta: '/cartera', ico: 'cartera', texto: 'Cartera y solicitudes', si: () => esStaff() || puede('crear_solicitud') },
   { grupo: 'Seguimiento' },

@@ -1,5 +1,5 @@
 // Pedido 180: la celda «Actividad» toma el color de la prioridad (solo el fondo; el texto sigue negro)
-// en el Backlog, el Look Ahead y el Plan semanal (estos dos, según la prioridad propia de la actividad o, si no tiene,
+// en el Backlog, el Lookahead y el Plan semanal (estos dos, según la prioridad propia de la actividad o, si no tiene,
 // la del ítem del Backlog del que salió). Pedido 181: la prioridad propia se elige en la columna «Prioridad».
 const { chromium } = require('playwright');
 (async () => {
@@ -46,8 +46,8 @@ const { chromium } = require('playwright');
   await p.goto(B + '?demo#/lookahead'); await p.waitForTimeout(2500);
   const la = await celda('Act desde item alta'), ls = await celda('Act suelta');
   console.log('  look ahead:', JSON.stringify({ la, ls }));
-  chk(rojizo(la) && negro(la), 'Look Ahead: actividad que salió de un ítem Alta → rojiza');
-  chk(!rojizo(ls) && !verdoso(ls), 'Look Ahead: actividad sin ítem del Backlog → sin color');
+  chk(rojizo(la) && negro(la), 'Lookahead: actividad que salió de un ítem Alta → rojiza');
+  chk(!rojizo(ls) && !verdoso(ls), 'Lookahead: actividad sin ítem del Backlog → sin color');
   // Pedido 181: prioridad propia (extra.prioridad) en una actividad que no viene del Backlog, y elegirla desde la columna
   const lm = await p.evaluate(async () => { const { api } = await import('./js/data/api.js'); const s = await import('./js/core/store.js');
     const [x] = await api.insert('actividades', { area_id: s.store.area.id, proyecto_id: s.store.proyectoSel, semana: s.semanasLookAhead()[0], responsable_id: s.store.usuario.id,
@@ -55,9 +55,9 @@ const { chromium } = require('playwright');
   await p.goto(B + '?demo#/lookahead'); await p.waitForTimeout(2500);
   const pm = await celda('Act con prioridad propia');
   const naranja = c => { if (vacio(c.fondo)) return false; const [r, g, bl] = rgb(c.fondo); return r > g && g - bl > 12 && r - bl > 25; };
-  chk(naranja(pm), 'Look Ahead: prioridad propia Media → celda naranja');
+  chk(naranja(pm), 'Lookahead: prioridad propia Media → celda naranja');
   const fila = p.locator('[data-grilla] .tabulator-row', { hasText: 'Act suelta' }).first();
-  chk(await fila.locator('[tabulator-field="_prioridad"]').count() === 1, 'Look Ahead: columna «Prioridad» presente');
+  chk(await fila.locator('[tabulator-field="_prioridad"]').count() === 1, 'Lookahead: columna «Prioridad» presente');
   await fila.locator('[tabulator-field="_prioridad"]').dblclick(); await p.waitForTimeout(400);
   await p.locator('.tabulator-edit-list-item', { hasText: 'Baja' }).first().click(); await p.waitForTimeout(1500);
   const cs = await celda('Act suelta');

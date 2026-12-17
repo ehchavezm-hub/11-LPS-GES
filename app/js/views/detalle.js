@@ -96,7 +96,7 @@ export async function abrirDetalle(entidad, fila, { titulo, alCambiar } = {}) {
 
 /** Restricciones de una actividad: lista y alta rápida (RN-07). */
 // item: también un ítem del Backlog (tabla cartera): sus restricciones se guardan sin actividad, con extra.cartera_id, y
-// pasan a la actividad cuando el ítem se lleva al Look Ahead
+// pasan a la actividad cuando el ítem se lleva al Lookahead
 export async function abrirRestricciones(act, { alCambiar, item = false } = {}) {
   const cuerpo = html('<div><div data-lista></div></div>');
   const m = modal({
@@ -148,7 +148,7 @@ export async function abrirRestricciones(act, { alCambiar, item = false } = {}) 
 /**
  * Estado LA de una actividad según sus restricciones (RN-07): con alguna pendiente pasa a "Con restricción";
  * al levantar (o eliminar) la última, a "Lista". No toca las trasladadas al plan ni las canceladas.
- * Se usa desde el Look Ahead, el Plan y la pantalla Restricciones, para que el resultado sea el mismo en todas.
+ * Se usa desde el Lookahead, el Plan y la pantalla Restricciones, para que el resultado sea el mismo en todas.
  */
 export async function sincronizarEstadoLA(actividadId) {
   if (!actividadId) return;

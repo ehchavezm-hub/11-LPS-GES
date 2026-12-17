@@ -75,7 +75,7 @@ export function showAdminConsole(panelInicial, el) {
       const grupo = !!store.proyectos.find(p => p.id === sel.value)?.padre_id;
       seleccionarProyecto(sel.value);
       repintarCabecera();
-      ok(`${grupo ? 'Grupo LPS' : 'Proyecto'} seleccionado: el plan, el Look Ahead y los reportes se filtran por él.`);
+      ok(`${grupo ? 'Grupo LPS' : 'Proyecto'} seleccionado: el plan, el Lookahead y los reportes se filtran por él.`);
     }
   });
   el.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarConsola(); });

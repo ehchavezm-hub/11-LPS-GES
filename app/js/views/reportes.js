@@ -12,7 +12,7 @@ import { tablaPDF, kpisPDF, documentoReporte, nombreProyectoActual, nombreArchiv
 
 // ---------- Utilidades de los reportes ----------
 const badge = (t, c) => (t ? `<span class="badge" style="--c:${c || '#4E79A7'}">${esc(t)}</span>` : '');
-const delProyecto = a => enProyectoSel(a.proyecto_id);   // incluye los Grupos LPS, como el Plan semanal y el Look Ahead
+const delProyecto = a => enProyectoSel(a.proyecto_id);   // incluye los Grupos LPS, como el Plan semanal y el Lookahead
 const delResp = (f, campo = 'responsable_id') => (!f.resp || f.resp === 'todos' ? () => true : x => x[campo] === f.resp);
 
 /** Columnas de PDF a partir de las mismas definiciones de las grillas (títulos, orden, anchos y texto de cada celda). */
@@ -36,7 +36,7 @@ function barras(datos, { max = Math.max(1, ...datos.map(d => d.valor || 0)), alt
   </svg>`;
 }
 
-const semanasLA = () => semanasLookAhead();   // mismo horizonte que la pantalla Look Ahead (pedido 110)
+const semanasLA = () => semanasLookAhead();   // mismo horizonte que la pantalla Lookahead (pedido 110)
 
 /** Serie semanal de PAC (actividades y, si no hay, el histórico importado), como en el Tablero. */
 async function seriePAC(f) {
@@ -64,7 +64,7 @@ const pieFiltro = f => `<p class="nota">${f.resp && f.resp !== 'todos' ? `Respon
 // ---------- Catálogo de reportes ----------
 // filtros: 'semana' (semana de referencia), 'periodo' (n semanas hasta la de referencia), 'resp' (responsable)
 const REPORTES = [
-  { grupo: 'Planificación (Look Ahead / LPS)', id: 'plan', staff: true, titulo: 'Plan semanal', filtros: ['semana', 'resp'], semana: () => lunes(), orientacion: 'landscape',
+  { grupo: 'Planificación (Lookahead / LPS)', id: 'plan', staff: true, titulo: 'Plan semanal', filtros: ['semana', 'resp'], semana: () => lunes(), orientacion: 'landscape',
     async generar(f) {
       const acts = (await api.list('actividades', { eq: { area_id: store.area.id, semana: f.semana } }))
         .filter(a => a.comprometida).filter(delProyecto).filter(delResp(f)).sort((a, b) => nombre(a.responsable_id).localeCompare(nombre(b.responsable_id)) || (a.orden || 0) - (b.orden || 0));
@@ -74,7 +74,7 @@ const REPORTES = [
           ['No completadas', r.noCompletadas, '#E15759'], ['No programadas', r.noProgramadas, '#F28E2B'], ['HH plan', num(r.hhPlan)]]) +
         tablaPDF(columnasDeDefs(columnasActividad({ modo: 'plan', semana: f.semana })), acts);
     } },
-  { grupo: 'Planificación (Look Ahead / LPS)', id: 'lookahead', staff: true, titulo: 'Look Ahead', filtros: ['resp'], orientacion: 'landscape',
+  { grupo: 'Planificación (Lookahead / LPS)', id: 'lookahead', staff: true, titulo: 'Lookahead', filtros: ['resp'], orientacion: 'landscape',
     async generar(f) {
       const sem = semanasLA();
       const [acts, rests] = await Promise.all([
@@ -89,14 +89,14 @@ const REPORTES = [
         return `<h2>${esc(etiquetaSemana(s))} · ${de.length} actividad(es) · ${num(de.reduce((x, a) => x + (Number(a.hh_total) || 0), 0))} HH</h2>` + tablaPDF(cols, de);
       }).join('');
     } },
-  { grupo: 'Planificación (Look Ahead / LPS)', id: 'noprog', staff: true, titulo: 'Actividades no programadas', filtros: ['semana', 'resp'], semana: () => lunes(), orientacion: 'landscape',
+  { grupo: 'Planificación (Lookahead / LPS)', id: 'noprog', staff: true, titulo: 'Actividades no programadas', filtros: ['semana', 'resp'], semana: () => lunes(), orientacion: 'landscape',
     async generar(f) {
       const acts = (await api.list('actividades', { eq: { area_id: store.area.id, semana: f.semana } }))
         .filter(a => a.comprometida && a.tipo === 'no_programada').filter(delProyecto).filter(delResp(f));
       return `<p class="nota">${esc(etiquetaSemana(f.semana))} · ${acts.length} actividad(es) que surgieron durante la semana (no afectan el PAC).</p>${pieFiltro(f)}` +
         tablaPDF(columnasDeDefs(columnasActividad({ modo: 'plan', semana: f.semana })), acts);
     } },
-  { grupo: 'Planificación (Look Ahead / LPS)', id: 'restricciones', staff: true, titulo: 'Log de restricciones', filtros: ['resp'], orientacion: 'landscape',
+  { grupo: 'Planificación (Lookahead / LPS)', id: 'restricciones', staff: true, titulo: 'Log de restricciones', filtros: ['resp'], orientacion: 'landscape',
     async generar(f) {
       const [rests, acts, { columnasRestricciones }] = await Promise.all([
         api.list('restricciones', { eq: { area_id: store.area.id }, order: [['f_requerida', true]] }),
@@ -111,7 +111,7 @@ const REPORTES = [
       return pieFiltro(f) + kpisPDF([['Abiertas', r.abiertas], ['Vencidas', r.vencidas, '#E15759'], ['Levantadas', r.levantadas, '#59A14F'], ['A tiempo', pct(r.pctATiempo)]]) +
         tablaPDF(columnasDeDefs(columnasRestricciones(() => porId)), rs);   // mismas columnas que la pantalla Restricciones
     } },
-  { grupo: 'Planificación (Look Ahead / LPS)', id: 'cartera', staff: true, titulo: 'Cartera de servicios', filtros: ['resp'], orientacion: 'landscape',
+  { grupo: 'Planificación (Lookahead / LPS)', id: 'cartera', staff: true, titulo: 'Cartera de servicios', filtros: ['resp'], orientacion: 'landscape',
     async generar(f) {
       const [todos, { columnasCartera }] = await Promise.all([api.list('cartera', { eq: { area_id: store.area.id } }), import('./cartera.js')]);
       const items = todos.filter(delProyecto).filter(delResp(f)).sort((a, b) => String(b.f_solicitud || '').localeCompare(String(a.f_solicitud || '')));
@@ -192,7 +192,7 @@ const REPORTES = [
       ]);
       const personas = (f.resp && f.resp !== 'todos') ? lideres().filter(l => l.id === f.resp) : equipo(acts);
       const celda = (l, s) => {
-        // Todas las actividades de la persona (de todos los proyectos), igual que en el Look Ahead: la capacidad es de la persona
+        // Todas las actividades de la persona (de todos los proyectos), igual que en el Lookahead: la capacidad es de la persona
         const hh = acts.filter(a => a.responsable_id === l.id && a.semana === s && a.estado_la !== 'cancelada').reduce((x, a) => x + (Number(a.hh_total) || 0), 0);
         const cap = capacidadSemana(l.id, s, ubic);
         const r = cap ? hh / cap : null;
@@ -259,7 +259,7 @@ const REPORTES = [
       return pls.filter(p => p.activa !== false).sort((a, b) => a.tipo.localeCompare(b.tipo) || a.nombre.localeCompare(b.nombre)).map(p => {
         const de = items.filter(i => i.plantilla_id === p.id).sort((a, b) => (a.orden || 0) - (b.orden || 0))
           .map(i => ({ ...i, hh_total: DIAS.reduce((s, d) => s + (Number(i[`hh_${d}`]) || 0), 0) }));
-        // Mismas columnas que la pantalla Plantillas (que a su vez son las del Look Ahead)
+        // Mismas columnas que la pantalla Plantillas (que a su vez son las del Lookahead)
         return `<h2>${p.tipo === 'servicio' ? '🧩' : '🔁'} ${esc(p.nombre)}${p.tipo === 'recurrente' ? ` · ${esc(nombre(p.propietario_id))}` : ''} · ${de.length} actividad(es)</h2>` +
           tablaPDF(columnasDeDefs(columnasPlantilla(p.tipo, p.propietario_id)), de);
       }).join('') || '<p class="nota">No hay plantillas.</p>';

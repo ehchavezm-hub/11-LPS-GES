@@ -20,21 +20,21 @@ const B = 'http://localhost:8099/';
   for (let i = 0; i < 7; i++) { const c = casillas.nth(i); const v = await c.getAttribute('value'); if (['1', '2'].includes(v) !== await c.isChecked()) await c.click(); }
   await p.selectOption('[name="la_semana"]', 'actual');
   await p.click('button:has-text("Guardar parámetros")'); await p.waitForTimeout(1200);
-  // Look Ahead
+  // Lookahead
   await p.goto(B + '?demo&a=3#/lookahead'); await p.waitForTimeout(2000);
   const grupos = await p.$$eval('.tabulator-group', g => g.map(x => x.textContent.slice(0, 22)));
   const sub = await p.locator('.pagina-sub').innerText();
   console.log('  configurado:', sub, '· grupos:', grupos.join(' | '));
   const etq = await p.evaluate(l => { const [y, m, d] = l.split('-'); return `${d}/${m}`; }, lunes);
-  chk(sub.includes(etq), `Look Ahead empieza en la semana actual (${etq})`);
+  chk(sub.includes(etq), `Lookahead empieza en la semana actual (${etq})`);
   const btn = await p.locator('[data-a="comprometer"]').innerText();
   chk(btn.includes('Comprometer S-'), 'botón: ' + btn);
   const aviso = await p.locator('[data-vista="la"] .aviso').innerText();
   chk(/lunes y martes/.test(aviso) && /misma semana/.test(aviso), 'aviso: ' + aviso.slice(-130));
-  // Fila nueva en el Look Ahead: semana actual
+  // Fila nueva en el Lookahead: semana actual
   await p.click('button:has-text("Fila")'); await p.waitForTimeout(600);
   const semNueva = await p.evaluate(() => { const t = Tabulator.findTable('[data-grilla] .tabulator')[0] || Tabulator.findTable('[data-grilla]')[0]; return t.getData().find(r => !r.id)?.semana; });
-  chk(semNueva === lunes, 'fila nueva del Look Ahead en la semana actual: ' + semNueva);
+  chk(semNueva === lunes, 'fila nueva del Lookahead en la semana actual: ' + semNueva);
   // Plan: lo agregado hoy (día de registro) es programado
   await p.goto(B + '?demo&a=4#/plan'); await p.waitForTimeout(1800);
   await p.click('button:has-text("Fila")'); await p.waitForTimeout(600);
@@ -43,11 +43,11 @@ const B = 'http://localhost:8099/';
   chk(diaHoy > 2 ? tipo === 'no_programada' : tipo === 'programada', `Plan: compromiso nuevo hoy = ${tipo} (día ${diaHoy}, registro lunes y martes)`);
   const guardado = await p.evaluate(() => JSON.parse(localStorage.getItem('lpsgt-demo-db')).parametros.find(x => x.clave === 'look_ahead')?.valor);
   chk(JSON.stringify(guardado) === JSON.stringify({ dias: [1, 2], semana: 'actual' }), 'guardado: ' + JSON.stringify(guardado));
-  // Reportes: Look Ahead con las mismas semanas
+  // Reportes: Lookahead con las mismas semanas
   await p.goto(B + '?demo&a=5#/reportes'); await p.waitForTimeout(1500);
   await p.click('[data-r="lookahead"]'); await p.waitForTimeout(1500);
   const h2 = await p.evaluate(() => [...document.querySelector('[data-prev]').contentDocument.querySelectorAll('h2')].map(x => x.textContent.slice(0, 22)));
-  chk(h2[0]?.includes(etq), 'Reporte Look Ahead empieza en la semana actual: ' + h2[0]);
+  chk(h2[0]?.includes(etq), 'Reporte Lookahead empieza en la semana actual: ' + h2[0]);
   // Reunión: compromisos de la semana actual
   await p.goto(B + '?demo&a=6#/reunion'); await p.waitForTimeout(1800);
   const subR = await p.locator('.pagina-sub').innerText();

@@ -1,4 +1,4 @@
-// Pedido d10: en Look Ahead y Plan semanal, al elegir el Proyecto se pone su Gerencia; con una Gerencia elegida, la lista de
+// Pedido d10: en Lookahead y Plan semanal, al elegir el Proyecto se pone su Gerencia; con una Gerencia elegida, la lista de
 // Proyectos muestra solo los de esa gerencia. El proyecto elegido sin CET se guarda (no se pierde al recargar).
 const { chromium } = require('playwright');
 (async () => {

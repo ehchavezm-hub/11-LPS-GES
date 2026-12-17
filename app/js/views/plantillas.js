@@ -52,7 +52,7 @@ async function cargar() {
   } else {
     estado.plantillas = await api.list('plantillas', { eq: { area_id: area, tipo: 'servicio' }, order: [['nombre', true]] });
     if (!estado.plantilla || !estado.plantillas.some(p => p.id === estado.plantilla)) estado.plantilla = estado.plantillas[0]?.id || null;
-    el.querySelector('[data-ayuda]').innerHTML = 'Un servicio estándar con su paquete de actividades típicas y HH de referencia. En el Look Ahead use <b>🧩 Aplicar plantilla de servicio</b> para generar las actividades en un proyecto. "Semana +" indica en qué semana relativa va cada actividad.';
+    el.querySelector('[data-ayuda]').innerHTML = 'Un servicio estándar con su paquete de actividades típicas y HH de referencia. En el Lookahead use <b>🧩 Aplicar plantilla de servicio</b> para generar las actividades en un proyecto. "Semana +" indica en qué semana relativa va cada actividad.';
     el.querySelector('[data-sel]').innerHTML = `<select class="sel" data-pl>${estado.plantillas.map(p => `<option value="${p.id}"${p.id === estado.plantilla ? ' selected' : ''}>${esc(p.nombre)}${p.activa ? '' : ' (inactiva)'}</option>`).join('')}</select>`;
     el.querySelector('[data-pl]')?.addEventListener('change', e => { estado.plantilla = e.target.value; pintarGrilla(); });
     el.querySelector('[data-acc]').innerHTML = puedeEditar() ? '<button class="btn btn-sm btn-primario" data-nueva>＋ Nueva plantilla</button> <button class="btn btn-sm" data-ren>✏ Renombrar / activar</button>' : '';
@@ -75,14 +75,14 @@ async function pintarGrilla() {
     nuevaFila: () => ({ plantilla_id: estado.plantilla, descripcion: '', semana_offset: 0, orden: Date.now() % 100000,
       proyecto_id: estado.modo === 'recurrente' ? store.proyectoSel || null : null, hh_lu: 0, hh_ma: 0, hh_mi: 0, hh_ju: 0, hh_vi: 0, hh_sa: 0, hh_do: 0, hh_total: 0 }),
     listaParaCrear: i => !!(i.descripcion && i.descripcion.trim()),
-    // Mismas reglas que el Look Ahead: HH total, gerencia del proyecto y CET ↔ Servicio
+    // Mismas reglas que el Lookahead: HH total, gerencia del proyecto y CET ↔ Servicio
     derivar: (i, c) => { const d = derivarActividad(i, c); delete d.comprometida; return d; },
   });
   await grilla.inicializar(items.map(i => ({ ...i, hh_total: DIAS.reduce((s, x) => s + (Number(i[`hh_${x}`]) || 0), 0) })));
 }
 
 /**
- * Columnas iguales a las del Look Ahead (mismas definiciones, cabeceras, anchos y orden).
+ * Columnas iguales a las del Lookahead (mismas definiciones, cabeceras, anchos y orden).
  * Semana y Resp. 1 se adaptan: en una plantilla de servicio la semana es relativa (+0, +1…) y el responsable
  * y el proyecto se eligen al aplicarla; en las recurrentes, la actividad va cada semana a nombre de su dueño.
  */

@@ -14,7 +14,7 @@ function guia() {
       El indicador principal es el <b>PAC</b> (Porcentaje de Actividades Cumplidas) = completadas ÷ (completadas + no completadas) de los compromisos programados.</p>`],
     ['Flujo semanal', `<ol>
       <li><b>Durante la semana:</b> actualice el avance de sus compromisos en <a href="#/plan">Plan semanal</a> y registre las actividades no programadas que surjan.</li>
-      <li><b>Look Ahead (los ${esc(diaLookAhead())}):</b> registre su <a href="#/lookahead">Look Ahead</a> (${param('semanas_lookahead')} semanas, desde la ${configLookAhead().semana === 'actual' ? 'misma semana' : 'semana siguiente'}) y levante sus <a href="#/restricciones">restricciones</a>.</li>
+      <li><b>Lookahead (los ${esc(diaLookAhead())}):</b> registre su <a href="#/lookahead">Lookahead</a> (${param('semanas_lookahead')} semanas, desde la ${configLookAhead().semana === 'actual' ? 'misma semana' : 'semana siguiente'}) y levante sus <a href="#/restricciones">restricciones</a>.</li>
       <li><b>Reunión de cumplimiento (${esc(textoDiasReunion())}, ${esc(r.hora || '08:00')}):</b> se revisa el PAC y las causas, el avance, las restricciones y se comprometen las actividades de la semana siguiente.</li>
       <li><b>Cierre del ${textoDiasCierre()} ${esc(c.hora || '17:00')}:</b> marque cada compromiso como Completado, No completado (con su CNC) o Cancelado, registre las HH reales y use <b>🔒 Cerrar semana</b>.
         Si no lo hace, la semana se cierra automáticamente y lo pendiente queda como "No reportado".</li></ol>`],
@@ -28,12 +28,12 @@ function guia() {
     ['CET y Servicio', `<p>CET y Servicio van juntos (como nombre y apellido): al elegir uno se completa el otro. Al elegir un proyecto se completan su gerencia y,
       si el proyecto tiene un solo CET / Servicio, también ese. La lista de CET y Servicios de cada fila muestra los del proyecto de la fila.
       La lista se edita en Configuración → Listas → <b>CET / Servicio</b> (Proyecto, CET y Servicio).
-      Los líderes pueden <b>agregar</b> un CET / Servicio con el botón <b>＋ Agregar CET / Servicio</b> del Look Ahead, el Plan semanal o la Cartera
+      Los líderes pueden <b>agregar</b> un CET / Servicio con el botón <b>＋ Agregar CET / Servicio</b> del Lookahead, el Plan semanal o la Cartera
       (o con clic derecho en el título CET o Servicio), y un proyecto nuevo con <b>＋ Agregar</b> en el panel de proyectos (o clic derecho en el título Proyecto). Proyectos y CET son únicos: los ve todo el equipo.</p>`],
-    ['Del Look Ahead al Plan semanal', `<ul>
+    ['Del Lookahead al Plan semanal', `<ul>
       <li><b>Pendiente</b>: aún no se revisa si se puede hacer. <b>Con restricción</b>: tiene algo que la impide (se marca sola al registrar una restricción).
         <b>Lista</b>: sin impedimentos (se marca sola al levantar la última restricción, desde cualquier pantalla). <b>Trasladada al plan</b>: ya está comprometida en el Plan semanal. <b>Cancelada</b>: no se hará.</li>
-      <li><b>✔ Comprometer</b> (Look Ahead) pasa al Plan, de la primera semana del Look Ahead, las actividades <b>Lista</b> (o las filas seleccionadas). En el Plan, <b>⬇ Traer del Look Ahead</b> hace lo mismo para la semana que está viendo.</li>
+      <li><b>✔ Comprometer</b> (Lookahead) pasa al Plan, de la primera semana del Lookahead, las actividades <b>Lista</b> (o las filas seleccionadas). En el Plan, <b>⬇ Traer del Lookahead</b> hace lo mismo para la semana que está viendo.</li>
       <li>También puede elegir <b>Trasladada al plan</b> en la columna Estado LA; mientras el compromiso no tenga estado final puede volver a <b>Lista</b> y sale del Plan.</li>
       <li>El trabajo que surge durante la semana se registra directamente en el Plan como <b>No programada</b>: no afecta el PAC y queda en el reporte "Actividades no programadas".</li></ul>`],
     ['Menú de proyectos', `<p>En el panel izquierdo elija un proyecto para filtrar todas las pantallas. Use las pestañas <b>Mis</b>, <b>Todos</b> y <b>★ Favoritos</b>.
@@ -50,7 +50,7 @@ function guia() {
       Los archivos se nombran <b>GT-LPS_Usuario_Reporte_Fecha</b>.</p>`],
     ['Ajustar la pantalla', `<ul><li><b>A / A+</b> (arriba a la derecha): letra y filas normales o más grandes.</li>
       <li>Arrastre el borde derecho del menú lateral para cambiar su ancho (doble clic: ancho normal). <b>☰</b> lo contrae a íconos para ganar espacio.</li>
-      <li>En el Look Ahead, las pestañas <b>🔭 Look Ahead</b> y <b>📊 Carga vs capacidad (HH)</b> muestran la grilla o la carga del equipo; ⚠ indica semanas con sobrecarga.</li></ul>`],
+      <li>En el Lookahead, las pestañas <b>🔭 Lookahead</b> y <b>📊 Carga vs capacidad (HH)</b> muestran la grilla o la carga del equipo; ⚠ indica semanas con sobrecarga.</li></ul>`],
   ];
 }
 
@@ -64,7 +64,7 @@ export async function render(el) {
 }
 
 const PASOS = [
-  ['.nav', 'Navegación', 'Aquí están las pantallas: Plan semanal, Look Ahead, Restricciones, Cartera, Tablero, Reunión semanal, Equipo y capacidad, Reportes y Plantillas.'],
+  ['.nav', 'Navegación', 'Aquí están las pantallas: Plan semanal, Lookahead, Restricciones, Cartera, Tablero, Reunión semanal, Equipo y capacidad, Reportes y Plantillas.'],
   ['.menu-proy', 'Menú de proyectos', 'Elija un proyecto para filtrar todas las pantallas. Marque sus favoritos con ★.'],
   ['.grilla, .contenido', 'Grilla tipo Excel', 'Edite como en Excel: escriba, copie y pegue desde Excel, rellene hacia abajo y use clic derecho para más opciones. Todo se guarda solo.'],
   ['.kpis, .contenido', 'Indicadores', 'El PAC y la carga se actualizan en tiempo real mientras usted y su equipo trabajan.'],

@@ -37,7 +37,7 @@ const B = 'http://localhost:8099/';
   chk(ger === 0, 'la lista de gerencias de la empresa nueva empieza vacía (' + ger + ')');
   await p.goto(B + '?demo&a=4#/config/listas?lista=estados_la'); await p.waitForTimeout(1500);
   const est = await p.evaluate(() => { const t = Tabulator.findTable('.grilla-tabla')[0]; return t ? t.getData().filter(r => r.id).length : -1; });
-  chk(est === 5, 'tiene los estados del Look Ahead (' + est + ')');
+  chk(est === 5, 'tiene los estados del Lookahead (' + est + ')');
   await p.goto(B + '?demo&a=5#/plan'); await p.waitForTimeout(1800);
   const filasPlan = await p.evaluate(() => { const t = Tabulator.findTable('[data-grilla] .tabulator')[0] || Tabulator.findTable('[data-grilla]')[0]; return t.getData().filter(r => r.id).length; });
   chk(filasPlan === 0, 'su Plan semanal no muestra actividades de la otra empresa (' + filasPlan + ')');

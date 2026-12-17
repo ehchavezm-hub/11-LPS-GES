@@ -360,19 +360,19 @@ async function parametros(el) {
     { name: 'dias_laborables', label: 'Días laborables', type: 'multiselect', value: (p.dias_laborables || []).map(String),
       options: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map((d, i) => ({ value: String(i + 1), label: d })) },
     { name: 'trabajo_fin_semana', label: 'Trabajo en sábado y domingo', type: 'checkbox', value: p.trabajo_fin_semana,
-      texto: 'Mostrar sábado y domingo en Equipo y capacidad, Plan semanal y Look Ahead (suman capacidad los días con lugar de trabajo registrado)' },
+      texto: 'Mostrar sábado y domingo en Equipo y capacidad, Plan semanal y Lookahead (suman capacidad los días con lugar de trabajo registrado)' },
     { name: 'horas_dia', label: 'Horas disponibles por día (por defecto)', type: 'number', min: 1, max: 24, step: 0.5, value: p.horas_dia },
-    // Pedido 110: cuándo se registra el Look Ahead y qué semana planifica
-    { name: 'la_dias', label: 'Días de registro del Look Ahead', type: 'multiselect', value: configLookAhead().dias.map(String),
+    // Pedido 110: cuándo se registra el Lookahead y qué semana planifica
+    { name: 'la_dias', label: 'Días de registro del Lookahead', type: 'multiselect', value: configLookAhead().dias.map(String),
       options: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map((d, i) => ({ value: String(i + 1), label: d })) },
     { name: 'meta_pac', label: 'Meta de PAC (%)', type: 'number', min: 0, max: 100, value: Math.round(p.meta_pac * 100) },
     { name: 'umbral_ambar', label: 'Semáforo ámbar desde (%)', type: 'number', min: 0, max: 100, value: Math.round(p.umbral_ambar * 100) },
-    { name: 'semanas_lookahead', label: 'Semanas del Look Ahead', type: 'number', min: 1, max: 8, value: p.semanas_lookahead },
-    { name: 'anticipacion_la', label: 'Backlog: semanas de anticipación para pasar al Look Ahead', type: 'number', min: 0, max: 8, value: p.anticipacion_la ?? 1,
+    { name: 'semanas_lookahead', label: 'Semanas del Lookahead', type: 'number', min: 1, max: 8, value: p.semanas_lookahead },
+    { name: 'anticipacion_la', label: 'Backlog: semanas de anticipación para pasar al Lookahead', type: 'number', min: 0, max: 8, value: p.anticipacion_la ?? 1,
       help: 'La columna «Pasar al LA en» del Backlog sugiere pasar el ítem esta cantidad de semanas antes de su F. requerida (0 = la misma semana)' },
-    { name: 'la_semana', label: 'Semana que planifica el Look Ahead', type: 'select', value: configLookAhead().semana,
+    { name: 'la_semana', label: 'Semana que planifica el Lookahead', type: 'select', value: configLookAhead().semana,
       options: [{ value: 'actual', label: 'La misma semana (p. ej. el lunes, para esa semana)' }, { value: 'siguiente', label: 'La semana siguiente (p. ej. el viernes, para la próxima)' }],
-      help: 'Define la primera semana del Look Ahead y la semana que se compromete. Con «la misma semana», lo que se agrega al Plan hasta el último día de registro cuenta como programado' },
+      help: 'Define la primera semana del Lookahead y la semana que se compromete. Con «la misma semana», lo que se agrega al Plan hasta el último día de registro cuenta como programado' },
     { name: 'cierre_dias', label: 'Días de cierre semanal', type: 'multiselect', value: diasCierre().map(String),
       options: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map((d, i) => ({ value: String(i + 1), label: d })) },
     { name: 'reunion_dias', label: 'Días de la reunión de cumplimiento del plan semanal', type: 'multiselect', value: diasReunion().map(String),
@@ -413,7 +413,7 @@ async function parametros(el) {
         reconocimientos: { mejor_pac: d.rec_mejor, mayor_mejora: d.rec_mejora },
       };
       if (valores.umbral_ambar > valores.meta_pac) return error('El umbral ámbar no puede ser mayor que la meta.');
-      if (!valores.look_ahead.dias.length) return error('Marque al menos un día de registro del Look Ahead.');
+      if (!valores.look_ahead.dias.length) return error('Marque al menos un día de registro del Lookahead.');
       if (!valores.reunion.dias.length) return error('Marque al menos un día de la reunión de cumplimiento del plan semanal.');
       try {
         await api.upsert('parametros', Object.entries(valores).map(([clave, valor]) => ({ area_id: store.area.id, clave, valor })), 'area_id,clave');
@@ -457,7 +457,7 @@ async function columnas(el) {
   grilla = crearGrilla(el.querySelector('[data-g]'), {
     id: 'columnas', tabla: 'columnas_personalizadas', titulo: 'Columnas', altura: 'calc(100vh - 340px)', puedeCrear: editable,
     columnas: [
-      { field: 'grilla', title: 'Grilla', tipo: 'lista', ancho: 160, opciones: [{ value: 'actividades', label: 'Actividades (Plan y Look Ahead)' }, { value: 'cartera', label: 'Cartera' }, { value: 'restricciones', label: 'Restricciones' }, { value: 'proyectos', label: 'Proyectos' }] },
+      { field: 'grilla', title: 'Grilla', tipo: 'lista', ancho: 160, opciones: [{ value: 'actividades', label: 'Actividades (Plan y Lookahead)' }, { value: 'cartera', label: 'Cartera' }, { value: 'restricciones', label: 'Restricciones' }, { value: 'proyectos', label: 'Proyectos' }] },
       { field: 'nombre', title: 'Nombre de la columna', tipo: 'texto', ancho: 220 },
       { field: 'clave', title: 'Clave interna', tipo: 'texto', ancho: 150, editable: x => !x.id },
       { field: 'tipo', title: 'Tipo', tipo: 'lista', ancho: 110, opciones: ['texto', 'numero', 'fecha', 'lista', 'casilla'].map(v => ({ value: v, label: v })) },

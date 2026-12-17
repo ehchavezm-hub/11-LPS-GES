@@ -1,4 +1,4 @@
-// Pedido d7: Actividad → CET → Proyecto. La columna «Proyecto» del Look Ahead muestra el proyecto del CET y ofrece la
+// Pedido d7: Actividad → CET → Proyecto. La columna «Proyecto» del Lookahead muestra el proyecto del CET y ofrece la
 // lista de Proyectos; el Grupo LPS de la actividad no cambia. No se guarda nada nuevo en la base.
 const { chromium } = require('playwright');
 (async () => {

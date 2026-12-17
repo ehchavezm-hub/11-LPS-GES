@@ -45,7 +45,7 @@ function editorTextoLargo(cell, onRendered, success, cancel) {
     const fila = celda?.closest('.tabulator-row');
     if (fila) {
       fila.style.height = h + 'px'; fila.style.overflow = 'visible';
-      // En tablas agrupadas (Look Ahead, Plan Semanal con agrupación) el contenedor de grupo
+      // En tablas agrupadas (Lookahead, Plan Semanal con agrupación) el contenedor de grupo
       // también tiene overflow recortado — hay que quitarlo para que la fila crezca visualmente.
       const grupo = fila.closest('.tabulator-row-group');
       if (grupo) { grupo.style.overflow = 'visible'; }
@@ -426,6 +426,9 @@ export function crearGrilla(contenedor, cfg) {
         set: v => { marcadas = Array.isArray(v) ? v.map(String) : (v ? [String(v)] : []); resumen(); },
       });
       resumen();
+      // El clic en el botón no debe llegar al título de la columna: Tabulator lo tomaría como «seleccionar toda la columna»
+      // y, al filtrar, la selección apuntaría a filas ocultas (error de la tabla)
+      for (const ev of ['mousedown', 'mouseup', 'touchstart', 'dblclick']) btn.addEventListener(ev, e => e.stopPropagation());
       btn.addEventListener('click', e => {
         e.stopPropagation();
         if (popupMulti?.dataset.para === c.field && popupMulti.contains(document.activeElement)) return cerrarPopupMulti();
