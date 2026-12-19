@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1500" width="1900" height="1500" font-family="Segoe UI, Inter, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E8762B"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M10 0 L0 5 L10 10 z" fill="#E8762B"/></marker></defs>
+<rect width="1900" height="1500" fill="#FBFBF7"/>
+<text x="40" y="52" font-size="32" font-weight="800" fill="#1A1A2E">LPS-GES · Arquitectura del aplicativo</text>
+<text x="40" y="78" font-size="15" fill="#5b6478">Last Planner System para gestión de la planificación · SPA estática + Supabase · todo con planes gratuitos · actualizado 19/12/2026</text>
+<rect x="40" y="100" width="1820" height="120" rx="18" fill="#F4EFFB" stroke="#6B4E9B" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="58" y="128" font-size="18" font-weight="800" fill="#6B4E9B">1 · USUARIOS</text>
+<rect x="70" y="135" width="325" height="68" rx="12" fill="#fff" stroke="#6B4E9B" stroke-width="2"/>
+<text x="232.5" y="159" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3470">Líderes de especialidad</text>
+<text x="232.5" y="180" text-anchor="middle" font-size="12.5" fill="#33415c">registran Lookahead y Plan</text>
+<rect x="425" y="135" width="325" height="68" rx="12" fill="#fff" stroke="#6B4E9B" stroke-width="2"/>
+<text x="587.5" y="159" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3470">Administrador / delegado</text>
+<text x="587.5" y="180" text-anchor="middle" font-size="12.5" fill="#33415c">configura, aprueba, cierra</text>
+<rect x="780" y="135" width="325" height="68" rx="12" fill="#fff" stroke="#6B4E9B" stroke-width="2"/>
+<text x="942.5" y="159" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3470">Superadmin / propietario</text>
+<text x="942.5" y="180" text-anchor="middle" font-size="12.5" fill="#33415c">plataforma y empresas</text>
+<rect x="1135" y="135" width="325" height="68" rx="12" fill="#fff" stroke="#6B4E9B" stroke-width="2"/>
+<text x="1297.5" y="159" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3470">Consulta</text>
+<text x="1297.5" y="180" text-anchor="middle" font-size="12.5" fill="#33415c">ve el Tablero</text>
+<rect x="1490" y="135" width="325" height="68" rx="12" fill="#fff" stroke="#6B4E9B" stroke-width="2"/>
+<text x="1652.5" y="159" text-anchor="middle" font-size="15" font-weight="700" fill="#4a3470">Navegador</text>
+<text x="1652.5" y="180" text-anchor="middle" font-size="12.5" fill="#33415c">Chrome · Edge · Firefox · móvil</text>
+<rect x="40" y="270" width="1100" height="740" rx="18" fill="#EEF5FC" stroke="#1F6FB2" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="58" y="298" font-size="18" font-weight="800" fill="#1F6FB2">2 · APLICATIVO WEB (GitHub Pages — carpeta app/)</text>
+<rect x="70" y="310" width="1040" height="56" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="590.0" y="334" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Service Worker (app/sw.js)</text>
+<text x="590.0" y="355" text-anchor="middle" font-size="12.5" fill="#33415c">caché por versión · el navegador busca versión nueva cada 5 min y se actualiza solo cuando no hay nada sin guardar</text>
+<rect x="70" y="385" width="1040" height="190" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="590.0" y="409" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Vistas (app/js/views)</text>
+<rect x="85" y="420" width="160" height="52" rx="10" fill="#FFF0E4" stroke="#E8762B" stroke-width="2"/>
+<text x="165.0" y="444" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Backlog</text>
+<rect x="255" y="420" width="160" height="52" rx="10" fill="#FFF0E4" stroke="#E8762B" stroke-width="2"/>
+<text x="335.0" y="444" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Lookahead</text>
+<rect x="425" y="420" width="160" height="52" rx="10" fill="#FFF0E4" stroke="#E8762B" stroke-width="2"/>
+<text x="505.0" y="444" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Plan semanal</text>
+<rect x="595" y="420" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="675.0" y="444" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Restricciones</text>
+<rect x="765" y="420" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="845.0" y="444" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Cartera y solicitudes</text>
+<rect x="935" y="420" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="1015.0" y="444" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Tablero</text>
+<rect x="85" y="490" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="165.0" y="514" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Reunión semanal</text>
+<rect x="255" y="490" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="335.0" y="514" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Equipo y capacidad</text>
+<rect x="425" y="490" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="505.0" y="514" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Reportes / PDF</text>
+<rect x="595" y="490" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="675.0" y="514" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Plantillas</text>
+<rect x="765" y="490" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="845.0" y="514" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Configuración</text>
+<rect x="935" y="490" width="160" height="52" rx="10" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="1015.0" y="514" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1A1A2E">Administración</text>
+<text x="95" y="566" font-size="12.5" fill="#E8762B" font-weight="700">naranja = flujo Last Planner: Backlog → Lookahead → Plan semanal</text>
+<rect x="70" y="595" width="505" height="175" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="322.5" y="619" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Servicios (app/js/services)</text>
+<text x="322.5" y="640" text-anchor="middle" font-size="12.5" fill="#33415c">columnas · grupos-lps · prioridades</text>
+<text x="322.5" y="659" text-anchor="middle" font-size="12.5" fill="#33415c">indicadores (PAC, carga, precisión)</text>
+<text x="322.5" y="678" text-anchor="middle" font-size="12.5" fill="#33415c">importar / excel-listas / pdf</text>
+<text x="322.5" y="697" text-anchor="middle" font-size="12.5" fill="#33415c">proyectos, CET y servicios</text>
+<text x="322.5" y="716" text-anchor="middle" font-size="12.5" fill="#33415c">Excel: exportar e importar (nunca borra)</text>
+<rect x="605" y="595" width="505" height="175" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="857.5" y="619" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Interfaz (app/js/ui)</text>
+<text x="857.5" y="640" text-anchor="middle" font-size="12.5" fill="#33415c">grid.js: grilla tipo Excel (Tabulator)</text>
+<text x="857.5" y="659" text-anchor="middle" font-size="12.5" fill="#33415c">· guardado con reintentos y sin duplicados</text>
+<text x="857.5" y="678" text-anchor="middle" font-size="12.5" fill="#33415c">· borradores locales ante fallas de red</text>
+<text x="857.5" y="697" text-anchor="middle" font-size="12.5" fill="#33415c">· filtros de cabecera con casillas · layout (menú, árbol)</text>
+<text x="857.5" y="716" text-anchor="middle" font-size="12.5" fill="#33415c">modales, avisos e indicadores (barra compacta)</text>
+<rect x="70" y="790" width="505" height="120" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="322.5" y="814" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Núcleo (app/js/core)</text>
+<text x="322.5" y="835" text-anchor="middle" font-size="12.5" fill="#33415c">store: empresa, proyecto elegido, permisos, catálogo</text>
+<text x="322.5" y="854" text-anchor="middle" font-size="12.5" fill="#33415c">router · util · monitoreo (Sentry opcional)</text>
+<rect x="605" y="790" width="505" height="120" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="857.5" y="814" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Capa de datos (app/js/data/api.js)</text>
+<text x="857.5" y="835" text-anchor="middle" font-size="12.5" fill="#33415c">elige el adaptador al arrancar</text>
+<rect x="865" y="840" width="230" height="58" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="980.0" y="864" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2E7D32">adapter-supabase</text>
+<text x="980.0" y="885" text-anchor="middle" font-size="12.5" fill="#33415c">modo real (datos de la empresa)</text>
+<rect x="620" y="840" width="235" height="58" rx="10" fill="#F3F3F3" stroke="#888" stroke-width="2"/>
+<text x="737.5" y="864" text-anchor="middle" font-size="13.5" font-weight="700" fill="#555">adapter-demo (?demo)</text>
+<text x="737.5" y="885" text-anchor="middle" font-size="12.5" fill="#33415c">datos ficticios en el navegador</text>
+<rect x="70" y="930" width="1040" height="60" rx="12" fill="#fff" stroke="#1F6FB2" stroke-width="2"/>
+<text x="590.0" y="954" text-anchor="middle" font-size="15" font-weight="700" fill="#1F6FB2">Librerías propias (app/vendor, sin compilar)</text>
+<text x="590.0" y="975" text-anchor="middle" font-size="12.5" fill="#33415c">Tabulator · SheetJS (Excel) · Chart.js · supabase-js · Sentry</text>
+<rect x="1190" y="270" width="670" height="740" rx="18" fill="#EDF7EE" stroke="#2E7D32" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="1208" y="298" font-size="18" font-weight="800" fill="#2E7D32">3 · SUPABASE (proyecto 11-LPS-GES · us-east-1)</text>
+<rect x="1215" y="310" width="305" height="70" rx="12" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1367.5" y="334" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D32">Auth</text>
+<text x="1367.5" y="355" text-anchor="middle" font-size="12.5" fill="#33415c">ingreso con correo y clave</text>
+<text x="1367.5" y="374" text-anchor="middle" font-size="12.5" fill="#33415c">usuarios en varias empresas</text>
+<rect x="1535" y="310" width="300" height="70" rx="12" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1685.0" y="334" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D32">API REST (PostgREST) + Realtime</text>
+<text x="1685.0" y="355" text-anchor="middle" font-size="12.5" fill="#33415c">cambios en vivo entre usuarios</text>
+<rect x="1215" y="400" width="620" height="360" rx="12" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="424" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D32">Base de datos Postgres 17</text>
+<rect x="1230" y="430" width="590" height="46" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="454" text-anchor="middle" font-size="13" font-weight="700" fill="#1B5E20">Estructura</text>
+<text x="1525" y="468" text-anchor="middle" font-size="12" fill="#33415c">areas · portafolios · programas · proyectos (Grupos LPS = proyectos con padre_id)</text>
+<rect x="1230" y="484" width="590" height="46" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="508" text-anchor="middle" font-size="13" font-weight="700" fill="#1B5E20">Planificación</text>
+<text x="1525" y="522" text-anchor="middle" font-size="12" fill="#33415c">actividades · cartera (Backlog) · restricciones · cierres · ubicaciones_dia</text>
+<rect x="1230" y="538" width="590" height="46" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="562" text-anchor="middle" font-size="13" font-weight="700" fill="#1B5E20">Personas y permisos</text>
+<text x="1525" y="576" text-anchor="middle" font-size="12" fill="#33415c">profiles · empresa_miembros · permisos · parametros · listas / lista_valores</text>
+<rect x="1230" y="592" width="590" height="46" rx="8" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="616" text-anchor="middle" font-size="13" font-weight="700" fill="#1B5E20">Seguimiento</text>
+<text x="1525" y="630" text-anchor="middle" font-size="12" fill="#33415c">reuniones · acuerdos · hitos · comentarios · enlaces · vistas · plantillas</text>
+<rect x="1230" y="650" width="285" height="98" rx="8" fill="#FFF8E1" stroke="#B58900" stroke-width="2"/>
+<text x="1372.5" y="674" text-anchor="middle" font-size="13.5" font-weight="700" fill="#7a5a00">Seguridad (RLS)</text>
+<text x="1372.5" y="695" text-anchor="middle" font-size="12.5" fill="#33415c">por empresa: mi_area()</text>
+<text x="1372.5" y="714" text-anchor="middle" font-size="12.5" fill="#33415c">roles y permisos por fila</text>
+<text x="1372.5" y="733" text-anchor="middle" font-size="12.5" fill="#33415c">funciones SECURITY DEFINER</text>
+<rect x="1535" y="650" width="285" height="98" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="1677.5" y="674" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1B5E20">Auditoría y respaldo</text>
+<text x="1677.5" y="695" text-anchor="middle" font-size="12.5" fill="#33415c">triggers: cada alta/cambio/baja</text>
+<text x="1677.5" y="714" text-anchor="middle" font-size="12.5" fill="#33415c">foto diaria completa (pg_cron)</text>
+<text x="1677.5" y="733" text-anchor="middle" font-size="12.5" fill="#33415c">esquema «respaldo» (no visible)</text>
+<rect x="1215" y="780" width="620" height="100" rx="12" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="804" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D32">Edge Function «admin-usuarios»</text>
+<text x="1525.0" y="825" text-anchor="middle" font-size="12.5" fill="#33415c">crear, desactivar y eliminar usuarios con la clave de servicio</text>
+<text x="1525.0" y="844" text-anchor="middle" font-size="12.5" fill="#33415c">(fuera del navegador; la clave secreta nunca está en el aplicativo)</text>
+<rect x="1215" y="900" width="620" height="90" rx="12" fill="#fff" stroke="#2E7D32" stroke-width="2"/>
+<text x="1525.0" y="924" text-anchor="middle" font-size="15" font-weight="700" fill="#2E7D32">Migraciones (supabase/migrations 001 → 032)</text>
+<text x="1525.0" y="945" text-anchor="middle" font-size="12.5" fill="#33415c">aditivas · se aplican desde GitHub Actions · reglas probadas en Postgres local</text>
+<text x="1525.0" y="964" text-anchor="middle" font-size="12.5" fill="#33415c">supabase/tests/run.sh</text>
+<rect x="40" y="1060" width="1820" height="235" rx="18" fill="#FBF3E8" stroke="#8A4B00" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="58" y="1088" font-size="18" font-weight="800" fill="#8A4B00">4 · GITHUB (repositorio público ehchavezm-hub/11-LPS-GES) — código, publicación, pruebas y mantenimiento</text>
+<rect x="62" y="1100" width="276" height="130" rx="10" fill="#fff" stroke="#8A4B00" stroke-width="2"/>
+<text x="200.0" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F3A5F"></text>
+<text x="200" y="1124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">publicar.yml</text>
+<text x="200" y="1152" text-anchor="middle" font-size="12.3" fill="#33415c">al subir a main: escribe config.js</text>
+<text x="200" y="1169" text-anchor="middle" font-size="12.3" fill="#33415c">y publica en GitHub Pages</text>
+<rect x="358" y="1100" width="276" height="130" rx="10" fill="#fff" stroke="#8A4B00" stroke-width="2"/>
+<text x="496.0" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F3A5F"></text>
+<text x="496" y="1124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">pruebas.yml</text>
+<text x="496" y="1152" text-anchor="middle" font-size="12.3" fill="#33415c">sintaxis de módulos y reglas</text>
+<text x="496" y="1169" text-anchor="middle" font-size="12.3" fill="#33415c">de la base en Postgres</text>
+<rect x="654" y="1100" width="276" height="130" rx="10" fill="#fff" stroke="#8A4B00" stroke-width="2"/>
+<text x="792.0" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F3A5F"></text>
+<text x="792" y="1124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">migraciones.yml</text>
+<text x="792" y="1142" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">funciones.yml</text>
+<text x="792" y="1170" text-anchor="middle" font-size="12.3" fill="#33415c">aplican migraciones y despliegan</text>
+<text x="792" y="1187" text-anchor="middle" font-size="12.3" fill="#33415c">la función en Supabase</text>
+<rect x="950" y="1100" width="276" height="130" rx="10" fill="#fff" stroke="#8A4B00" stroke-width="2"/>
+<text x="1088.0" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F3A5F"></text>
+<text x="1088" y="1124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">latido.yml</text>
+<text x="1088" y="1152" text-anchor="middle" font-size="12.3" fill="#33415c">cada 2 días: consulta la base</text>
+<text x="1088" y="1169" text-anchor="middle" font-size="12.3" fill="#33415c">(evita la pausa) y avisa por correo</text>
+<rect x="1246" y="1100" width="276" height="130" rx="10" fill="#fff" stroke="#8A4B00" stroke-width="2"/>
+<text x="1384.0" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F3A5F"></text>
+<text x="1384" y="1124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">respaldo.yml</text>
+<text x="1384" y="1152" text-anchor="middle" font-size="12.3" fill="#33415c">diario: exporta toda la base, la cifra</text>
+<text x="1384" y="1169" text-anchor="middle" font-size="12.3" fill="#33415c">y la guarda 90 días / Drive</text>
+<rect x="1542" y="1100" width="276" height="130" rx="10" fill="#fff" stroke="#8A4B00" stroke-width="2"/>
+<text x="1680.0" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F3A5F"></text>
+<text x="1680" y="1124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#8A4B00">production-readiness</text>
+<text x="1680" y="1152" text-anchor="middle" font-size="12.3" fill="#33415c">chequeo previo a producción</text>
+<rect x="62" y="1246" width="760" height="30" rx="6" fill="#FFF3C4" stroke="#E0C050" stroke-width="1.5"/>
+<text x="72" y="1266" font-size="12.5" fill="#7a5a00">⚠ respaldo.yml falla cada noche (a propósito) hasta cargar los secrets SUPABASE_SERVICE_ROLE_KEY y RESPALDO_CLAVE</text>
+<rect x="40" y="1325" width="1820" height="150" rx="18" fill="#FDEEEE" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="10 6"/>
+<text x="58" y="1353" font-size="18" font-weight="800" fill="#B3261E">5 · MODELO Y FLUJO DEL NEGOCIO</text>
+<rect x="70" y="1365" width="145" height="52" rx="10" fill="#fff" stroke="#B3261E" stroke-width="2"/>
+<text x="142.5" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Empresa</text>
+<line x1="215" y1="1391" x2="235" y2="1391" stroke="#B3261E" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="235" y="1365" width="145" height="52" rx="10" fill="#fff" stroke="#B3261E" stroke-width="2"/>
+<text x="307.5" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Portafolio</text>
+<line x1="380" y1="1391" x2="400" y2="1391" stroke="#B3261E" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="400" y="1365" width="145" height="52" rx="10" fill="#fff" stroke="#B3261E" stroke-width="2"/>
+<text x="472.5" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Programa</text>
+<line x1="545" y1="1391" x2="565" y2="1391" stroke="#B3261E" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="565" y="1365" width="145" height="52" rx="10" fill="#fff" stroke="#B3261E" stroke-width="2"/>
+<text x="637.5" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Proyecto</text>
+<line x1="710" y1="1391" x2="730" y2="1391" stroke="#B3261E" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="730" y="1365" width="145" height="52" rx="10" fill="#fff" stroke="#B3261E" stroke-width="2"/>
+<text x="802.5" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#7f1d1d">Grupo LPS</text>
+<text x="70" y="1440" font-size="12.5" fill="#7f1d1d">Cada Grupo LPS (equipo que aplica Last Planner) registra sus propias actividades y atiende a varios proyectos.</text>
+<rect x="960" y="1365" width="150" height="100" rx="10" fill="#FFF0E4" stroke="#E8762B" stroke-width="2"/>
+<text x="1035.0" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">Backlog</text>
+<text x="1035" y="1411" text-anchor="middle" font-size="12" fill="#33415c">trabajo pendiente</text>
+<line x1="1110" y1="1415" x2="1140" y2="1415" stroke="#E8762B" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="1140" y="1365" width="150" height="100" rx="10" fill="#FFF0E4" stroke="#E8762B" stroke-width="2"/>
+<text x="1215.0" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">Lookahead</text>
+<text x="1215" y="1411" text-anchor="middle" font-size="12" fill="#33415c">¿qué PUEDE hacerse?</text>
+<text x="1215" y="1428" text-anchor="middle" font-size="12" fill="#33415c">restricciones</text>
+<line x1="1290" y1="1415" x2="1320" y2="1415" stroke="#E8762B" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="1320" y="1365" width="150" height="100" rx="10" fill="#FFF0E4" stroke="#E8762B" stroke-width="2"/>
+<text x="1395.0" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">Plan semanal</text>
+<text x="1395" y="1411" text-anchor="middle" font-size="12" fill="#33415c">¿qué SE HARÁ?</text>
+<text x="1395" y="1428" text-anchor="middle" font-size="12" fill="#33415c">compromisos</text>
+<line x1="1470" y1="1415" x2="1500" y2="1415" stroke="#E8762B" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="1500" y="1365" width="150" height="100" rx="10" fill="#fff" stroke="#E8762B" stroke-width="2"/>
+<text x="1575.0" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">Cierre semanal</text>
+<text x="1575" y="1411" text-anchor="middle" font-size="12" fill="#33415c">estados, CNC, HH reales</text>
+<line x1="1650" y1="1415" x2="1680" y2="1415" stroke="#E8762B" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<rect x="1680" y="1365" width="150" height="100" rx="10" fill="#fff" stroke="#E8762B" stroke-width="2"/>
+<text x="1755.0" y="1389" text-anchor="middle" font-size="14" font-weight="700" fill="#1A1A2E">Tablero</text>
+<text x="1755" y="1411" text-anchor="middle" font-size="12" fill="#33415c">PAC, causas, carga</text>
+<line x1="700" y1="220" x2="700" y2="270" stroke="#6B4E9B" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="712" y="250" font-size="12.5" font-weight="700" fill="#6B4E9B">HTTPS · navegador</text>
+<polyline points="1095,869 1168,869 1168,580 1215,580" fill="none" stroke="#E8762B" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1157" y="725" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E8762B" transform="rotate(-90 1157 725)">REST + Realtime · clave pública</text>
+<line x1="620" y1="1060" x2="620" y2="1012" stroke="#8A4B00" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="632" y="1040" font-size="12.5" font-weight="700" fill="#8A4B00">publica el aplicativo</text>
+<line x1="1200" y1="1060" x2="1200" y2="1012" stroke="#8A4B00" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="1212" y="1040" font-size="12.5" font-weight="700" fill="#8A4B00">latido y respaldo</text>
+<line x1="1560" y1="1060" x2="1560" y2="1012" stroke="#8A4B00" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="1572" y="1040" font-size="12.5" font-weight="700" fill="#8A4B00">migraciones y función</text>
+</svg>

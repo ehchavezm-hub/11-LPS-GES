@@ -96,4 +96,4 @@ Si cambia `supabase/functions/admin-usuarios/index.ts`, desplegar la función (c
 
 ## 7. Pendiente al momento del traspaso
 
-Ver `docs/TRASPASO.md` (estado, pendientes y foto de la base). Los detalles con nombres reales están en el paquete privado.
+Ver `docs/TRASPASO.md` (estado, pendientes y foto de la base). Arquitectura en una imagen: `docs/arquitectura.png` (editable: `docs/arquitectura.svg`). Los detalles con nombres reales están en el paquete privado.
