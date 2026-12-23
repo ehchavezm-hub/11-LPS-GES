@@ -13,6 +13,28 @@ export function toast(msg, tipo = 'info', ms = 4000) {
 export const ok = m => toast(m, 'ok');
 export const error = m => toast(m, 'error', 7000);
 
+// ---------- «Seleccionar todas» en las listas con casillas (pedido 187) ----------
+// Criterio único para todas las ventanas: en una tabla cuya primera columna son casillas y su título está vacío, el título
+// recibe una casilla maestra que marca / desmarca todas las filas y queda «a medias» cuando solo hay algunas marcadas.
+export function conSeleccionarTodo(raiz) {
+  for (const tabla of raiz.querySelectorAll('table')) {
+    const th = tabla.querySelector('tr > th:first-child');
+    if (!th || th.textContent.trim() || th.querySelector('input')) continue;
+    const casillas = () => [...tabla.querySelectorAll('tr > td:first-child > input[type=checkbox]:not([disabled])')];
+    if (!casillas().length) continue;
+    const maestra = document.createElement('input');
+    maestra.type = 'checkbox'; maestra.title = 'Seleccionar o quitar todas'; maestra.setAttribute('aria-label', 'Seleccionar todas'); maestra.dataset.todasLasFilas = '';
+    th.style.width = '28px'; th.append(maestra);
+    const sincronizar = () => {
+      const c = casillas(), n = c.filter(x => x.checked).length;
+      maestra.checked = n > 0 && n === c.length; maestra.indeterminate = n > 0 && n < c.length;
+    };
+    maestra.addEventListener('change', () => { for (const x of casillas()) x.checked = maestra.checked; maestra.indeterminate = false; });
+    tabla.addEventListener('change', e => { if (e.target !== maestra && e.target.matches?.('td > input[type=checkbox]')) sincronizar(); });
+    sincronizar();
+  }
+}
+
 // ---------- Modal ----------
 export function modal({ titulo, cuerpo, botones = [], ancho = 560, alCerrar }) {
   const fondo = html(`<div class="modal-fondo"><div class="modal" role="dialog" aria-modal="true" style="max-width:${ancho}px">
@@ -20,6 +42,7 @@ export function modal({ titulo, cuerpo, botones = [], ancho = 560, alCerrar }) {
     <div class="modal-cuerpo"></div><div class="modal-pie"></div></div></div>`);
   const cuerpoEl = fondo.querySelector('.modal-cuerpo');
   if (typeof cuerpo === 'string') cuerpoEl.innerHTML = cuerpo; else if (cuerpo) cuerpoEl.append(cuerpo);
+  conSeleccionarTodo(cuerpoEl);
   const pie = fondo.querySelector('.modal-pie');
   const cerrar = () => { fondo.remove(); document.removeEventListener('keydown', tecla); alCerrar?.(); };
   const tecla = e => { if (e.key === 'Escape') cerrar(); };

@@ -212,6 +212,7 @@ Estado de cada observación al 25/10/2026.
 | 184 | Los indicadores del Plan semanal ocupaban mucho espacio vertical | ✅ Barra compacta de una línea (unos 36 px en vez de 80) en Plan semanal, Backlog y Lookahead: título y valor en cada chip, con su color; el detalle (p. ej. «6 de 6 · meta 80 %») sale al pasar el mouse. Los avisos del Plan van en una sola fila y el aviso explicativo del Backlog y del Lookahead es más bajo. El Tablero conserva sus tarjetas. Sin cambios en datos | `kpi_filtro.js`, `mascara.js` | ✅ |
 | 185 | Prioridad Alta con un rosado apagado | ✅ La celda «Actividad» de prioridad **Alta** va en rojo de semáforo (más fuerte); Media y Baja no cambian. La insignia «Alta» también es más roja. Texto negro. Sin cambios en datos | `color_prioridad.js` | ✅ |
 | 186 | Prioridad Alta: celda roja con letras blancas | ✅ Alta pasa a rojo de semáforo (#D32F2F) con letras blancas para que se lea bien; Media y Baja siguen suaves con letras negras. Al editar la celda, el editor se ve normal (negro sobre blanco). Sin cambios en datos | `color_prioridad.js` | ✅ |
+| 187 | Falta una casilla para seleccionar todas las actividades en las ventanas de selección | ✅ Casilla «Seleccionar todas» en el título de la lista de casillas, con el mismo criterio en todas las ventanas (se agrega sola en el componente de ventanas): Plan › Traer del Lookahead, Lookahead › Desde la cartera, Backlog › Pasar al Lookahead y Hecho esta semana. Queda «a medias» cuando solo hay algunas marcadas. Sin cambios en datos | `seltodo.js` | ✅ |
 
 ## Lo que encontró la reconfirmación
 
