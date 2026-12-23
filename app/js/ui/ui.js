@@ -23,8 +23,10 @@ export function conSeleccionarTodo(raiz) {
     const casillas = () => [...tabla.querySelectorAll('tr > td:first-child > input[type=checkbox]:not([disabled])')];
     if (!casillas().length) continue;
     const maestra = document.createElement('input');
-    maestra.type = 'checkbox'; maestra.title = 'Seleccionar o quitar todas'; maestra.setAttribute('aria-label', 'Seleccionar todas'); maestra.dataset.todasLasFilas = '';
-    th.style.width = '28px'; th.append(maestra);
+    maestra.type = 'checkbox'; maestra.setAttribute('aria-label', 'Seleccionar todas'); maestra.dataset.todasLasFilas = '';
+    // Con la palabra «Todas» al lado, para que se note (pedido 187)
+    const rotulo = document.createElement('label'); rotulo.className = 'sel-todas'; rotulo.title = 'Seleccionar o quitar todas';
+    rotulo.append(maestra, document.createTextNode(' Todas')); th.append(rotulo);
     const sincronizar = () => {
       const c = casillas(), n = c.filter(x => x.checked).length;
       maestra.checked = n > 0 && n === c.length; maestra.indeterminate = n > 0 && n < c.length;

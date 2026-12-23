@@ -507,3 +507,8 @@ body:has(.filtro-multi-pop) .tabulator-tooltip { display: none !important; }   /
 
 /* Al editar una celda con fondo y letras de color (p. ej. Actividad en prioridad Alta), el editor se ve normal */
 .tabulator-row .tabulator-cell.tabulator-editing { background: #fff !important; color: var(--texto, #1A1A2E) !important; }
+
+/* «Todas»: casilla maestra de las listas con casillas de las ventanas (pedido 187) */
+.sel-todas { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; font-weight: 700; color: var(--azul-ejec); }
+.sel-todas input { width: 18px; height: 18px; margin: 0; cursor: pointer; accent-color: var(--naranja); }
+.modal-cuerpo table th:first-child:has(.sel-todas) { width: 1%; padding-right: 14px; }
