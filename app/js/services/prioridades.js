@@ -4,8 +4,10 @@
 import { api } from '../data/api.js';
 import { store } from '../core/store.js';
 
-export const PRIORIDADES = [{ value: 'alta', label: 'Alta', color: '#E15759' }, { value: 'media', label: 'Media', color: '#F28E2B' }, { value: 'baja', label: 'Baja', color: '#59A14F' }];
+export const PRIORIDADES = [{ value: 'alta', label: 'Alta', color: '#E53935', fondo: '#EF4B4B' }, { value: 'media', label: 'Media', color: '#F28E2B' }, { value: 'baja', label: 'Baja', color: '#59A14F' }];
 export const colorPrioridad = p => PRIORIDADES.find(x => x.value === p)?.color || null;
+/** Fondo de la celda «Actividad» (pedido 185): Alta en rojo de semáforo; Media y Baja con su color suave de siempre. */
+export const fondoPrioridad = p => { const x = PRIORIDADES.find(o => o.value === p); return !x ? null : (x.fondo || `color-mix(in srgb, ${x.color} 22%, white)`); };
 
 const prioridadDeItem = new Map();   // cartera.id → 'alta' | 'media' | 'baja'
 /** Lee la prioridad de los ítems del Backlog de la empresa (solo id y extra). Si falla, las celdas quedan sin color. */
@@ -20,4 +22,4 @@ export async function cargarPrioridades() {
 export const prioridadActividad = a => a?._prioridad !== undefined ? (a._prioridad || null)
   : a?.extra?.prioridad || (a?.cartera_id ? prioridadDeItem.get(a.cartera_id) : null) || null;
 /** Color de fondo de la celda «Actividad» de una actividad del Lookahead o del Plan. */
-export const colorActividad = a => colorPrioridad(prioridadActividad(a));
+export const colorActividad = a => fondoPrioridad(prioridadActividad(a));
