@@ -33,6 +33,7 @@ const { chromium } = require('playwright');
   const vacio = t => /rgba\(0, 0, 0, 0\)|transparent/.test(t);
   const rojizo = c => { if (vacio(c.fondo)) return false; const [r, g, bl] = rgb(c.fondo); return r > g + 20 && r > bl + 20; };
   const verdoso = c => { if (vacio(c.fondo)) return false; const [r, g, bl] = rgb(c.fondo); return g > r + 10 && g > bl; };
+  const blanco = c => { const [r, g, bl] = rgb(c.texto); return r > 235 && g > 235 && bl > 235; };
   const negro = c => { const [r, g, bl] = rgb(c.texto); return r < 90 && g < 90 && bl < 90; };
   await p.goto(B + '?demo#/backlog'); await p.waitForTimeout(2500);
   for (const btn of await p.locator('.tabulator-col[tabulator-field="_estado"] .filtro-multi').all()) {   // pedido 182: ver todos los estados (ambas grillas)
@@ -41,12 +42,18 @@ const { chromium } = require('playwright');
   await p.waitForTimeout(400);
   const ba = await celda('Item alta'), bb = await celda('Item baja');
   console.log('  backlog:', JSON.stringify({ ba, bb }));
-  chk(rojizo(ba) && negro(ba), 'Backlog: prioridad Alta → celda Actividad rojiza, texto oscuro');
-  chk(verdoso(bb), 'Backlog: prioridad Baja → celda Actividad verdosa');
+  chk(rojizo(ba) && blanco(ba), 'Backlog: prioridad Alta → celda Actividad roja, letras blancas');
+  chk(verdoso(bb) && negro(bb), 'Backlog: prioridad Baja → celda Actividad verdosa, letras negras');
   await p.goto(B + '?demo#/lookahead'); await p.waitForTimeout(2500);
+  // Al editar la celda roja, el editor se ve normal (negro sobre blanco)
+  await p.locator('[data-grilla] .tabulator-row', { hasText: 'Act desde item alta' }).first().locator('[tabulator-field="descripcion"]').dblclick(); await p.waitForTimeout(500);
+  const edit = await p.evaluate(() => { const e = document.querySelector('.tabulator-cell.tabulator-editing'); return e && { fondo: getComputedStyle(e).backgroundColor, texto: getComputedStyle(e).color }; });
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  console.log('  editando:', JSON.stringify(edit));
+  chk(!!edit && edit.fondo === 'rgb(255, 255, 255)' && negro(edit), 'al editar la celda roja, el editor se ve normal (negro sobre blanco)');
   const la = await celda('Act desde item alta'), ls = await celda('Act suelta');
   console.log('  look ahead:', JSON.stringify({ la, ls }));
-  chk(rojizo(la) && negro(la), 'Lookahead: actividad que salió de un ítem Alta → rojiza');
+  chk(rojizo(la) && blanco(la), 'Lookahead: actividad que salió de un ítem Alta → roja, letras blancas');
   chk(!rojizo(ls) && !verdoso(ls), 'Lookahead: actividad sin ítem del Backlog → sin color');
   // Pedido 181: prioridad propia (extra.prioridad) en una actividad que no viene del Backlog, y elegirla desde la columna
   const lm = await p.evaluate(async () => { const { api } = await import('./js/data/api.js'); const s = await import('./js/core/store.js');
@@ -68,7 +75,7 @@ const { chromium } = require('playwright');
   await p.evaluate(async () => { const s = await import('./js/core/store.js'); });
   const pl = await celda('Plan desde item alta').catch(() => null);
   console.log('  plan:', JSON.stringify(pl));
-  chk(pl && rojizo(pl) && negro(pl), 'Plan semanal: misma actividad → rojiza');
+  chk(pl && rojizo(pl) && blanco(pl), 'Plan semanal: misma actividad → roja, letras blancas');
   chk(!errs.length, 'sin errores de página ' + errs.join(' / '));
   await b.close(); console.log(fallas.length ? `FALLAS: ${fallas.length}` : 'SIN ERRORES'); process.exit(fallas.length ? 1 : 0);
 })();

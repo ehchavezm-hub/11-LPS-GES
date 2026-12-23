@@ -530,8 +530,10 @@ export function crearGrilla(contenedor, cfg) {
     if (c.fondo) {
       const base = def.formatter;
       def.formatter = (cell, params, listo) => {
-        const color = c.fondo(cell.getRow().getData());
-        cell.getElement().style.background = color || '';   // fondo(fila) devuelve el color final de la celda
+        const color = c.fondo(cell.getRow().getData());   // texto CSS, o { fondo, texto } (p. ej. fondo rojo con letras blancas)
+        const el = cell.getElement();
+        el.style.background = (color && color.fondo) || color || '';
+        el.style.color = (color && color.texto) || '';
         if (typeof base === 'function') return base(cell, params, listo);
         if (base === 'textarea') cell.getElement().style.whiteSpace = 'pre-wrap';
         return esc(cell.getValue() ?? '');

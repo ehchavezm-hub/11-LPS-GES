@@ -4,10 +4,10 @@
 import { api } from '../data/api.js';
 import { store } from '../core/store.js';
 
-export const PRIORIDADES = [{ value: 'alta', label: 'Alta', color: '#E53935', fondo: '#EF4B4B' }, { value: 'media', label: 'Media', color: '#F28E2B' }, { value: 'baja', label: 'Baja', color: '#59A14F' }];
+export const PRIORIDADES = [{ value: 'alta', label: 'Alta', color: '#D32F2F', fondo: '#D32F2F', texto: '#FFFFFF' }, { value: 'media', label: 'Media', color: '#F28E2B' }, { value: 'baja', label: 'Baja', color: '#59A14F' }];
 export const colorPrioridad = p => PRIORIDADES.find(x => x.value === p)?.color || null;
-/** Fondo de la celda «Actividad» (pedido 185): Alta en rojo de semáforo; Media y Baja con su color suave de siempre. */
-export const fondoPrioridad = p => { const x = PRIORIDADES.find(o => o.value === p); return !x ? null : (x.fondo || `color-mix(in srgb, ${x.color} 22%, white)`); };
+/** Fondo de la celda «Actividad» (pedidos 185 y 186): Alta en rojo de semáforo con letras blancas; Media y Baja con su color suave y letras negras. */
+export const fondoPrioridad = p => { const x = PRIORIDADES.find(o => o.value === p); return !x ? null : (x.fondo ? { fondo: x.fondo, texto: x.texto } : `color-mix(in srgb, ${x.color} 22%, white)`); };
 
 const prioridadDeItem = new Map();   // cartera.id → 'alta' | 'media' | 'baja'
 /** Lee la prioridad de los ítems del Backlog de la empresa (solo id y extra). Si falla, las celdas quedan sin color. */

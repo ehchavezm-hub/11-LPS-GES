@@ -504,3 +504,6 @@ body:has(.filtro-multi-pop) .tabulator-tooltip { display: none !important; }   /
 .avisos-fila:empty { display: none; }
 .avisos-fila .aviso { flex: 1 1 auto; margin: 0; padding: 4px 10px; font-size: 12.5px; line-height: 1.35; }
 .aviso.compacto { padding: 5px 10px; font-size: 12.5px; line-height: 1.35; margin-bottom: 8px; }
+
+/* Al editar una celda con fondo y letras de color (p. ej. Actividad en prioridad Alta), el editor se ve normal */
+.tabulator-row .tabulator-cell.tabulator-editing { background: #fff !important; color: var(--texto, #1A1A2E) !important; }
