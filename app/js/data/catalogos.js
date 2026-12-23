@@ -152,7 +152,7 @@ export const ROLES = {
 
 /** Roles que planifican: tienen plan semanal, Lookahead y PAC (equivale a public.rol_planifica). */
 export const PLANIFICADORES = ['lider'];
-export const COLOR_ROL = { superadmin: '#1A365D', admin: '#E8762B', delegado: '#4E79A7', lider: '#59A14F', consulta: '#76B7B2', pendiente: '#BAB0AC' };
+export const COLOR_ROL = { superadmin: '#1E3D42', admin: '#B8862F', delegado: '#3A7882', lider: '#59A14F', consulta: '#76B7B2', pendiente: '#BAB0AC' };
 
 /**
  * Listas, parámetros y permisos iniciales de una empresa nueva (pedido 113). Salen de estos mismos catálogos;

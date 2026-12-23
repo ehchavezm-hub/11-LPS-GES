@@ -364,7 +364,7 @@ function tablaUsuarios(lista, conEmpresa) {
   if (!lista.length) return '<p class="nota" style="padding:12px">Sin usuarios.</p>';
   return `<table class="simple"><thead><tr><th>NOMBRE</th><th>CORREO</th>${conEmpresa ? '<th>EMPRESA</th>' : ''}<th>ROL</th><th>ESTADO</th><th>ACCIONES</th><th>ELIMINAR</th></tr></thead>
     <tbody>${lista.map(p => `<tr>
-      <td><b>${esc(p.nombre || '—')}</b>${p.es_admin_principal && !p.es_plataforma ? ' ' + badge('Principal', '#1A365D') : ''}${p.es_plataforma ? ' ' + badge('Propietario', '#B07AA1') : ''}
+      <td><b>${esc(p.nombre || '—')}</b>${p.es_admin_principal && !p.es_plataforma ? ' ' + badge('Principal', '#1E3D42') : ''}${p.es_plataforma ? ' ' + badge('Propietario', '#B07AA1') : ''}
         ${empresasDe(p.id).length > 1 ? `<br><small class="nota">También en: ${esc(empresasDe(p.id).filter(a => a.id !== p._area).map(a => a.nombre).join(', '))}${p._otra ? ` · hoy trabaja en ${esc(empresa(p.area_id)?.nombre || '')}` : ''}</small>` : ''}</td>
       <td>${esc(p.email || '—')}</td>
       ${conEmpresa ? `<td>${esc(empresa(p._area)?.nombre || '—')}</td>` : ''}
@@ -553,7 +553,7 @@ function pintarTabla(cuerpo) {
     const heredado = sub && !lideresDe(p.id).length && lid.length;
     const abierto = fila(nivel, sub ? 'subproyecto' : 'proyecto', p, {
       nombre: `<span class="est-ico">${sub ? '▫' : '📋'}</span> <span class="${sub ? 'est-n-sub' : 'est-n-proy'}">${esc(p.nombre_corto)}</span> ${p.estado !== 'activo' ? badge(TXT_EST[p.estado] || p.estado, COLOR_EST[p.estado]) : ''}`,
-      tipo: sub ? badge('Grupo LPS', '#1A365D') : badge('Proyecto', '#E8762B'), codigo: esc(p.codigo || '—'), buscar: `${p.nombre_corto} ${p.codigo} ${lid.map(nombreCorto).join(' ')}`,
+      tipo: sub ? badge('Grupo LPS', '#1E3D42') : badge('Proyecto', '#B8862F'), codigo: esc(p.codigo || '—'), buscar: `${p.nombre_corto} ${p.codigo} ${lid.map(nombreCorto).join(' ')}`,
       admin: lid.length ? `${esc(lid.map(nombreCorto).join(', '))}${heredado ? ' <small class="nota">(heredado)</small>' : ''} <button class="btn btn-xs" data-lideres="${p.id}">Cambiar</button>`
         : `${badge('Sin asignar', '#EDC948')} <button class="btn btn-xs btn-azul" data-lideres="${p.id}">Asignar</button>`,
       acciones: `${sub ? '' : `<button class="btn btn-xs" data-nuevo="proyectos" data-area="${p.area_id}" data-padre="${p.id}">+ Grupo LPS</button>`}

@@ -69,7 +69,7 @@ async function usuarios(el) {
         <button class="btn btn-sm" data-a="invitar" title="Enlace para que la persona se registre sola">✉ Invitar</button>
         <button class="btn btn-sm" data-a="pdf-usuarios" title="Usuarios y roles con el organigrama">🖨 PDF</button></div>
       <table class="simple"><tr><th>Nombre</th><th>Código</th><th>Cargo</th><th>Correo</th><th>Rol</th><th>Gerencias (consulta)</th><th class="num">H/día</th><th>Estado</th><th></th></tr>
-      ${perfiles.map(p => `<tr><td><b>${esc(p.nombre)}</b>${p.es_admin_principal ? ' ' + badge('Principal', '#E8762B') : ''}${p._otraEmpresa ? `<br><small class="nota" title="Pertenece a varias empresas. Su rol en esta empresa lo cambia un propietario en Administración › Plataforma › Empresas › Gestionar.">Hoy trabaja en otra empresa</small>` : ''}</td><td>${esc(p.codigo || '')}</td><td>${esc(p.cargo_id ? store.valores.get(p.cargo_id)?.valor || '' : '')}</td><td>${esc(p.email || '')}</td>
+      ${perfiles.map(p => `<tr><td><b>${esc(p.nombre)}</b>${p.es_admin_principal ? ' ' + badge('Principal', '#B8862F') : ''}${p._otraEmpresa ? `<br><small class="nota" title="Pertenece a varias empresas. Su rol en esta empresa lo cambia un propietario en Administración › Plataforma › Empresas › Gestionar.">Hoy trabaja en otra empresa</small>` : ''}</td><td>${esc(p.codigo || '')}</td><td>${esc(p.cargo_id ? store.valores.get(p.cargo_id)?.valor || '' : '')}</td><td>${esc(p.email || '')}</td>
         <td>${badge(ROLES[p.rol] || p.rol, COLOR_ROL[p.rol])}</td>
         <td>${esc((p.gerencia_ids || []).map(g => store.valores.get(g)?.codigo || '').join(', '))}</td><td class="num">${p.horas_dia ?? '—'}</td>
         <td>${p.activo ? 'Activo' : '<span style="color:var(--rojo)">Inactivo</span>'}</td>

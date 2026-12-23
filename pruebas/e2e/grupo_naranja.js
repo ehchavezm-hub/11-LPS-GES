@@ -18,23 +18,23 @@ const { chromium } = require('playwright');
   });
   await p.goto(B + '?demo#/lookahead'); await p.waitForTimeout(1500);
   const fondo = id => p.evaluate(id => { const e = document.querySelector(`.proy-item[data-id="${id}"]`); return e ? getComputedStyle(e).backgroundColor : null; }, id);
-  const NAR = 'rgb(232, 118, 43)';
+  const NAR = 'rgb(30, 61, 66)';   // pedido 188: «dónde estoy» en petróleo (antes naranja)
   // Grupo elegido → su fila en naranja
   await p.evaluate(async id => { const s = await import('./js/core/store.js'); s.seleccionarProyecto(id); }, ids.G1); await p.waitForTimeout(800);
   // abrir el proyecto en el árbol si está cerrado
   if (!(await p.locator(`.proy-item[data-id="${ids.G1}"]`).count())) { await p.locator(`.proy-item[data-id="${ids.P}"] .arbol-flecha`).click(); await p.waitForTimeout(400); }
   const f1 = await fondo(ids.G1); console.log('  fondo grupo:', f1);
-  chk(f1 === NAR, 'Grupo LPS elegido: fila en naranja');
+  chk(f1 === NAR, 'Grupo LPS elegido: fila en petróleo');
   chk(await p.locator('.proy-item.grupo-activo').count() === 1, 'solo una fila en naranja');
   chk((await p.locator('.proy-item.grupo-activo').innerText()).includes('LPS Gestión'), 'la fila naranja es la del grupo');
   // Pedido 172: la sección elegida del menú (Lookahead) también en naranja, solo esa
   const sec = await p.evaluate(() => [...document.querySelectorAll('.nav a.activo')].map(a => [a.innerText.trim(), getComputedStyle(a).backgroundColor]));
   console.log('  sección:', JSON.stringify(sec));
-  chk(sec.length === 1 && sec[0][0].includes('Lookahead') && sec[0][1] === NAR, 'sección elegida en naranja');
+  chk(sec.length === 1 && sec[0][0].includes('Lookahead') && sec[0][1] === NAR, 'sección elegida en petróleo');
   // Proyecto elegido (no grupo) → sin naranja
   await p.evaluate(async id => { const s = await import('./js/core/store.js'); s.seleccionarProyecto(id); }, ids.P); await p.waitForTimeout(800);
   const f2 = await fondo(ids.P); console.log('  fondo proyecto:', f2);
-  chk(f2 !== NAR && await p.locator('.proy-item.grupo-activo').count() === 0, 'proyecto elegido: sin naranja');
+  chk(f2 !== NAR && await p.locator('.proy-item.grupo-activo').count() === 0, 'proyecto elegido: sin resaltar');
   chk(!errs.length, 'sin errores de página ' + errs.join(' / '));
   await b.close(); console.log(fallas.length ? `FALLAS: ${fallas.length}` : 'SIN ERRORES'); process.exit(fallas.length ? 1 : 0);
 })();

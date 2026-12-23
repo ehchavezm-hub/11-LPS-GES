@@ -8,7 +8,8 @@ import { kpi } from '../ui/ui.js';
 import { resumenPAC, resumenHistorico, colorPAC, paretoCNC, resumenRestricciones, capacidadSemana, colorCarga, semanasPendiente } from '../services/indicadores.js';
 import { imprimirPDF, tablaPDF, kpisPDF, tablaDePantalla } from '../services/pdf.js';
 
-const COLORES = ['#4E79A7', '#F28E2B', '#E15759', '#76B7B2', '#59A14F', '#EDC948', '#B07AA1', '#FF9DA7', '#BAB0AC', '#E8762B'];
+// Series de la paleta Petróleo (lámina 9) y complementos; el rojo / verde / amarillo de estado no cambian
+const COLORES = ['#9BC8B6', '#E2B97A', '#8FA3C4', '#D4C4A8', '#5E8F9A', '#B07AA1', '#BAB0AC', '#C98F7A', '#7FA68C', '#2C5A61'];
 let graficos = [], desuscribir = [], estado;
 
 export async function render(el) {
@@ -168,8 +169,8 @@ function pintar() {
       labels: etq,
       datasets: [
         { type: 'bar', label: 'PAC %', data: pacs, backgroundColor: serie.map(s => colorPAC(s.pac)), borderRadius: 4 },
-        { type: 'line', label: 'Tendencia (4 sem.)', data: tend, borderColor: '#1A365D', borderDash: [5, 4], pointRadius: 0, tension: .3 },
-        { type: 'line', label: `Meta ${Math.round(meta * 100)} %`, data: etq.map(() => Math.round(meta * 100)), borderColor: '#E8762B', pointRadius: 0, borderWidth: 1.5 },
+        { type: 'line', label: 'Tendencia (4 sem.)', data: tend, borderColor: '#1E3D42', borderDash: [5, 4], pointRadius: 0, tension: .3 },
+        { type: 'line', label: `Meta ${Math.round(meta * 100)} %`, data: etq.map(() => Math.round(meta * 100)), borderColor: '#B8862F', pointRadius: 0, borderWidth: 1.5 },
       ],
     },
     options: opcionesGrafico({ y: { min: 0, max: 100, ticks: { callback: v => v + ' %' } } }),
@@ -181,7 +182,7 @@ function pintar() {
     data: {
       labels: pareto.map(p => recortar(etiqueta(p.cnc_id) || 'Sin causa', 28)),
       datasets: [
-        { type: 'bar', label: 'Cantidad', data: pareto.map(p => p.cantidad), backgroundColor: '#4E79A7', borderRadius: 4, yAxisID: 'y' },
+        { type: 'bar', label: 'Cantidad', data: pareto.map(p => p.cantidad), backgroundColor: '#9BC8B6', borderRadius: 4, yAxisID: 'y' },
         { type: 'line', label: '% acumulado', data: pareto.map(p => Math.round(p.acumulado * 100)), borderColor: '#E15759', yAxisID: 'y2', tension: .2 },
       ],
     },
@@ -260,7 +261,7 @@ function pdf() {
   const cont = document.querySelector('#contenido [data-cuerpo]');
   const imgs = [...cont.querySelectorAll('canvas')].map(c => `<img src="${c.toDataURL('image/png')}" style="width:100%;margin-bottom:4mm">`);
   const kpis = [...cont.querySelectorAll('.kpi')].map(k => [k.querySelector('.kpi-tit').textContent.trim(), k.querySelector('.kpi-val').textContent.trim(),
-    getComputedStyle(k).getPropertyValue('--kc').trim() || '#4E79A7']);
+    getComputedStyle(k).getPropertyValue('--kc').trim() || '#3A7882']);
   imprimirPDF('Tablero de indicadores', kpisPDF(kpis) +
     `<h2>PAC por semana</h2>${imgs[0] || ''}<h2>Causas de no cumplimiento</h2>${imgs[1] || ''}` +
     `<h2>PAC por líder</h2>${tablaDePantalla(cont.querySelector('[data-lideres] table')) || '<p class="nota">Sin datos en el periodo.</p>'}<h2>PAC por gerencia</h2>${imgs[2] || ''}`);   // anchos fijos, como las demás tablas

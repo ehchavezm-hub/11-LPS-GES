@@ -32,7 +32,7 @@ function barras(datos, { max = Math.max(1, ...datos.map(d => d.valor || 0)), alt
       <rect x="${anchoEtiqueta}" y="${y}" width="${area}" height="${alto}" fill="#F1F4F8" rx="2"/>
       <rect x="${anchoEtiqueta}" y="${y}" width="${Math.max(0, x(d.valor) - anchoEtiqueta)}" height="${alto}" fill="${d.color || '#4E79A7'}" rx="2"/>
       <text x="${x(d.valor) + 4}" y="${y + alto * 0.7}" fill="#4A5568">${esc(d.texto ?? '')}</text>`; }).join('')}
-    ${meta != null ? `<line x1="${x(meta)}" x2="${x(meta)}" y1="2" y2="${H}" stroke="#1A365D" stroke-dasharray="3 2"/><text x="${x(meta)}" y="${H + 11}" text-anchor="middle" fill="#1A365D">Meta ${pct(meta)}</text>` : ''}
+    ${meta != null ? `<line x1="${x(meta)}" x2="${x(meta)}" y1="2" y2="${H}" stroke="#1E3D42" stroke-dasharray="3 2"/><text x="${x(meta)}" y="${H + 11}" text-anchor="middle" fill="#1E3D42">Meta ${pct(meta)}</text>` : ''}
   </svg>`;
 }
 
@@ -131,7 +131,7 @@ const REPORTES = [
       const pareto = paretoCNC(acts).slice(0, 5);
       const meta = Number(param('meta_pac'));
       return `<p class="nota">Periodo: ${esc(etiquetaSemana(serie[0].semana).split('·')[0])} a ${esc(etiquetaSemana(f.semana))} (${f.periodo} semanas)</p>${pieFiltro(f)}` +
-        kpisPDF([['PAC del periodo', pct(pacPeriodo), colorPAC(pacPeriodo)], ['PAC de la semana', pct(sem.pac), colorPAC(sem.pac)], ['Meta', pct(meta), '#1A365D'],
+        kpisPDF([['PAC del periodo', pct(pacPeriodo), colorPAC(pacPeriodo)], ['PAC de la semana', pct(sem.pac), colorPAC(sem.pac)], ['Meta', pct(meta), '#1E3D42'],
           ['% no programadas', pct(sem.pctNoProgramadas), '#F28E2B'],
           ...(esStaff() ? [['Restricciones abiertas', rr.abiertas, rr.vencidas ? '#E15759' : '#59A14F'], ['Vencidas', rr.vencidas, '#E15759']] : [])]) +
         '<h2>PAC por semana</h2>' + barras(serie.map(s => ({ etiqueta: etiquetaSemana(s.semana).split('·')[0].trim(), valor: s.pac ?? 0, texto: s.pac == null ? 'sin datos' : pct(s.pac), color: colorPAC(s.pac) })), { max: 1, meta }) +
